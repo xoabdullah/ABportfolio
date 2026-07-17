@@ -1,0 +1,2009 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <!-- ============================================================
+       META & SEO
+  ============================================================ -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+  <!-- Primary Meta Tags -->
+  <title>Abdullah Tanveer | Computer Science Student & AI Enthusiast</title>
+  <meta name="title" content="Abdullah Tanveer | Computer Science Student & AI Enthusiast" />
+  <meta name="description"
+    content="Portfolio of Abdullah Tanveer — Computer Science student at UMT Lahore. Aspiring Full Stack Developer, AI Enthusiast, MERN Stack Developer, and Computer Vision learner." />
+  <meta name="keywords"
+    content="Abdullah Tanveer, Computer Science, AI, Machine Learning, MERN Stack, Computer Vision, Full Stack Developer, Portfolio, Lahore, UMT" />
+  <meta name="author" content="Abdullah Tanveer" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph / Social Media -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Abdullah Tanveer | CS Student & AI Enthusiast" />
+  <meta property="og:description"
+    content="Aspiring Full Stack Developer with hands-on experience in AI, Computer Vision, and MERN Stack development." />
+  <meta property="og:image" content="assets/images/profile.jpg" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+
+  <!-- ============================================================
+       GOOGLE FONTS
+  ============================================================ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Poppins:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+
+  <!-- ============================================================
+       FONT AWESOME ICONS
+  ============================================================ -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- ============================================================
+       AOS — ANIMATE ON SCROLL
+  ============================================================ -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css"
+    integrity="sha512-1cK78a1o+ht2JcaW6g8OXYwqpev9+6GqOkz9xmBN9iUUqROYncuYBVYQh9awKL8Ig9oDnepEs5ozietreIjIA=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- ============================================================
+       SWIPER CSS
+  ============================================================ -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+  <!-- ============================================================
+       PROJECT STYLESHEETS
+  ============================================================ -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+
+<body class="loading">
+
+  <!-- ============================================================
+       LOADING SCREEN
+       Shown for ~2 seconds while page assets load
+  ============================================================ -->
+  <div id="loader" class="loader" aria-hidden="true" role="status" aria-label="Loading portfolio">
+    <div class="loader__inner">
+      <div class="loader__logo">A<span>.</span></div>
+      <div class="loader__bar">
+        <div class="loader__fill"></div>
+      </div>
+      <p class="loader__text">Loading Portfolio...</p>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       SCROLL PROGRESS BAR
+       Thin line at top of viewport showing reading progress
+  ============================================================ -->
+  <div id="scrollProgress" class="scroll-progress" aria-hidden="true" role="progressbar"
+    aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+
+  <!-- ============================================================
+       CUSTOM CURSOR
+       Two-layer cursor: dot (inner) + ring (outer)
+  ============================================================ -->
+  <div id="cursorDot"  class="cursor cursor--dot"  aria-hidden="true"></div>
+  <div id="cursorRing" class="cursor cursor--ring" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       HEADER / NAVBAR
+       Sticky navigation with logo, nav links, theme toggle, hamburger
+  ============================================================ -->
+  <header id="header" class="header" role="banner">
+    <nav class="nav container" aria-label="Primary navigation">
+
+      <!-- Logo -->
+      <a href="#hero" class="nav__logo" aria-label="Abdullah — Home">
+        Abdullah<span class="nav__logo-dot">.</span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <ul class="nav__list" role="list">
+        <li class="nav__item">
+          <a href="#about"       class="nav__link" aria-label="About section">About</a>
+        </li>
+        <li class="nav__item">
+          <a href="#education"   class="nav__link" aria-label="Education section">Education</a>
+        </li>
+        <li class="nav__item">
+          <a href="#experience"  class="nav__link" aria-label="Experience section">Experience</a>
+        </li>
+        <li class="nav__item">
+          <a href="#skills"      class="nav__link" aria-label="Skills section">Skills</a>
+        </li>
+        <li class="nav__item">
+          <a href="#projects"    class="nav__link" aria-label="Projects section">Projects</a>
+        </li>
+        <li class="nav__item">
+          <a href="#achievements" class="nav__link" aria-label="Achievements section">Achievements</a>
+        </li>
+        <li class="nav__item">
+          <a href="#contact"     class="nav__link" aria-label="Contact section">Contact</a>
+        </li>
+      </ul>
+
+      <!-- Right Controls: Theme Toggle + Hamburger -->
+      <div class="nav__controls">
+
+        <!-- Dark / Light Theme Toggle -->
+        <button id="themeToggle" class="nav__theme-btn" aria-label="Toggle dark and light theme"
+          title="Toggle theme" type="button">
+          <i class="fa-solid fa-moon"   id="iconMoon" aria-hidden="true"></i>
+          <i class="fa-solid fa-sun"    id="iconSun"  aria-hidden="true"></i>
+        </button>
+
+        <!-- Mobile Hamburger Menu -->
+        <button id="hamburger" class="nav__hamburger" aria-label="Open mobile navigation menu"
+          aria-expanded="false" aria-controls="mobileMenu" type="button">
+          <span class="hamburger__line"></span>
+          <span class="hamburger__line"></span>
+          <span class="hamburger__line"></span>
+        </button>
+
+      </div>
+    </nav>
+
+    <!-- ── Mobile Menu Overlay ─────────────────────────────────── -->
+    <div id="mobileMenu" class="mobile-menu" role="dialog" aria-modal="true"
+      aria-label="Mobile navigation" hidden>
+      <ul class="mobile-menu__list" role="list">
+        <li><a href="#about"       class="mobile-menu__link">About</a></li>
+        <li><a href="#education"   class="mobile-menu__link">Education</a></li>
+        <li><a href="#experience"  class="mobile-menu__link">Experience</a></li>
+        <li><a href="#skills"      class="mobile-menu__link">Skills</a></li>
+        <li><a href="#projects"    class="mobile-menu__link">Projects</a></li>
+        <li><a href="#achievements" class="mobile-menu__link">Achievements</a></li>
+        <li><a href="#contact"     class="mobile-menu__link">Contact</a></li>
+      </ul>
+    </div>
+
+  </header>
+  <!-- END HEADER -->
+
+  <!-- ============================================================
+       MAIN CONTENT
+  ============================================================ -->
+  <main id="main" role="main">
+
+    <!-- ==========================================================
+         SECTION 1 — HERO
+         Full-screen landing: name, typing roles, CTA, social links
+    ========================================================== -->
+    <section id="hero" class="hero section--full" aria-label="Hero introduction">
+
+      <!-- Animated Gradient Background -->
+      <div class="hero__bg" aria-hidden="true">
+        <!-- Floating gradient orbs -->
+        <div class="hero__orb hero__orb--1"></div>
+        <div class="hero__orb hero__orb--2"></div>
+        <div class="hero__orb hero__orb--3"></div>
+
+        <!-- Grid overlay pattern -->
+        <div class="hero__grid"></div>
+      </div>
+
+      <!-- Floating Shapes -->
+      <div class="hero__shapes" aria-hidden="true">
+        <div class="hero__shape hero__shape--circle"></div>
+        <div class="hero__shape hero__shape--ring"></div>
+        <div class="hero__shape hero__shape--dot"></div>
+        <div class="hero__shape hero__shape--line"></div>
+      </div>
+
+      <!-- Hero Content -->
+      <div class="hero__content container">
+
+        <!-- Greeting Badge -->
+        <div class="hero__badge" data-aos="fade-down" data-aos-duration="600">
+          <span class="badge badge--glow">
+            <i class="fa-solid fa-hand-wave" aria-hidden="true"></i>
+            Available for Internships
+          </span>
+        </div>
+
+        <!-- Main Heading -->
+        <h1 class="hero__title" data-aos="fade-up" data-aos-duration="700" data-aos-delay="100">
+          Hi, I'm <span class="hero__name gradient-text">Abdullah</span>
+        </h1>
+
+        <!-- Typing Animation Roles -->
+        <div class="hero__roles" data-aos="fade-up" data-aos-duration="700" data-aos-delay="200"
+          aria-label="Roles and titles">
+          <span class="hero__role-prefix">I'm a </span>
+          <!-- Typed.js will inject text into this span -->
+          <span id="typedText" class="hero__role-typed" aria-live="polite"></span>
+        </div>
+
+        <!-- Short Professional Intro -->
+        <p class="hero__intro" data-aos="fade-up" data-aos-duration="700" data-aos-delay="300">
+          A passionate Computer Science student building real-world solutions with
+          <strong>AI</strong>, <strong>Computer Vision</strong>, and the <strong>MERN Stack</strong>.
+          National-level hackathon achiever. Rapid learner. Always building.
+        </p>
+
+        <!-- Call-to-Action Buttons -->
+        <div class="hero__cta" data-aos="fade-up" data-aos-duration="700" data-aos-delay="400">
+          <a href="./assets/resume/Abdullah 3.pdf" download="Abdullah-Tanveer-CV.pdf"
+            class="btn btn--primary" aria-label="Download Abdullah's CV">
+            <i class="fa-solid fa-download" aria-hidden="true"></i>
+            Download CV
+          </a>
+          <a href="#projects" class="btn btn--outline" aria-label="View my projects">
+            <i class="fa-solid fa-folder-open" aria-hidden="true"></i>
+            View Projects
+          </a>
+          <a href="#contact" class="btn btn--ghost" aria-label="Contact me">
+            <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+            Contact Me
+          </a>
+        </div>
+
+        <!-- Social Links -->
+        <div class="hero__socials" data-aos="fade-up" data-aos-duration="700" data-aos-delay="500"
+          aria-label="Social media links">
+
+          <a href="https://github.com/" target="_blank" rel="noopener noreferrer"
+            class="social-icon" aria-label="Visit Abdullah's GitHub profile">
+            <i class="fa-brands fa-github" aria-hidden="true"></i>
+          </a>
+
+          <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer"
+            class="social-icon" aria-label="Visit Abdullah's LinkedIn profile">
+            <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+          </a>
+
+          <a href="mailto:abdullahtanveer940@gmail.com" class="social-icon"
+            aria-label="Send email to Abdullah">
+            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+          </a>
+
+          <a href="tel:+923266287361" class="social-icon"
+            aria-label="Call Abdullah">
+            <i class="fa-solid fa-phone" aria-hidden="true"></i>
+          </a>
+
+        </div>
+
+      </div>
+      <!-- END Hero Content -->
+
+      <!-- Scroll Down Indicator -->
+      <div class="hero__scroll-indicator" aria-label="Scroll down to explore">
+        <span class="scroll-indicator__text">Scroll Down</span>
+        <div class="scroll-indicator__icon" aria-hidden="true">
+          <div class="scroll-indicator__wheel"></div>
+        </div>
+      </div>
+
+    </section>
+    <!-- END HERO -->
+
+    <!-- ==========================================================
+         SECTION 2 — git init
+         Professional summary, passion areas, career goals
+    ========================================================== -->
+    <section id="about" class="about section" aria-label="About Abdullah">
+      <div class="container">
+
+        <!-- Section Header -->
+        <div class="section__header" data-aos="fade-up">
+          <span class="section__badge">Get to Know Me</span>
+          <h2 class="section__title">About <span class="gradient-text">Me</span></h2>
+          <p class="section__subtitle">
+            A brief introduction to who I am and what drives me
+          </p>
+        </div>
+
+        <!-- About Grid: Text + Visual -->
+        <div class="about__grid">
+
+          <!-- Left: Profile Visual -->
+          <div class="about__visual" data-aos="fade-right" data-aos-duration="800">
+            <div class="about__image-wrap">
+              <!-- Profile photo placeholder -->
+              <div class="about__image-placeholder" aria-label="Abdullah's profile photo">
+                <i class="fa-solid fa-user" aria-hidden="true"></i>
+              </div>
+              <!-- Decorative ring -->
+              <div class="about__image-ring" aria-hidden="true"></div>
+              <!-- Floating stat badge -->
+              <div class="about__stat-badge about__stat-badge--top" aria-label="2 Hackathon wins">
+                <i class="fa-solid fa-trophy" aria-hidden="true"></i>
+                <span>2 Hackathon Wins</span>
+              </div>
+              <div class="about__stat-badge about__stat-badge--bottom" aria-label="95.7% AI model accuracy">
+                <i class="fa-solid fa-brain" aria-hidden="true"></i>
+                <span>95.7% AI Accuracy</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Text Content -->
+          <div class="about__text" data-aos="fade-left" data-aos-duration="800" data-aos-delay="150">
+
+            <h3 class="about__heading">
+              Computer Science Student &amp; AI Enthusiast
+            </h3>
+
+            <p class="about__para">
+              I'm <strong>Abdullah Tanveer</strong>, a Computer Science student currently pursuing
+              my BS at the <strong>University of Management and Technology (UMT), Lahore</strong>.
+              I hold an Associate Degree in Computer Science from
+              <strong>Riphah International University</strong>, where I built my foundational
+              programming and software engineering skills.
+            </p>
+
+            <p class="about__para">
+              I specialise in <strong>Artificial Intelligence</strong>, <strong>Machine Learning</strong>,
+              and <strong>Computer Vision</strong>, and I'm actively developing my skills in
+              <strong>Full Stack Development</strong> using the MERN stack. I'm also a learner in
+              <strong>Cyber Security</strong>, constantly expanding my knowledge across domains.
+            </p>
+
+            <p class="about__para">
+              As a national-level hackathon achiever (COMPPEC 2026 and XR Hackathon 3.0), I thrive
+              in fast-paced environments, building real AI-powered solutions under pressure. I believe
+              in <strong>AI-assisted development</strong> workflows and rapid prototyping to create
+              efficient, innovative technology.
+            </p>
+
+            <!-- Passion Areas Grid -->
+            <ul class="about__passions" role="list" aria-label="Areas of passion">
+              <li class="about__passion-item">
+                <i class="fa-solid fa-robot" aria-hidden="true"></i>
+                <span>Artificial Intelligence</span>
+              </li>
+              <li class="about__passion-item">
+                <i class="fa-solid fa-brain" aria-hidden="true"></i>
+                <span>Machine Learning</span>
+              </li>
+              <li class="about__passion-item">
+                <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                <span>Computer Vision</span>
+              </li>
+              <li class="about__passion-item">
+                <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                <span>Cyber Security</span>
+              </li>
+              <li class="about__passion-item">
+                <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+                <span>MERN Stack</span>
+              </li>
+              <li class="about__passion-item">
+                <i class="fa-solid fa-code" aria-hidden="true"></i>
+                <span>Software Engineering</span>
+              </li>
+            </ul>
+
+            <!-- Info List -->
+            <ul class="about__info" role="list" aria-label="Personal information">
+              <li class="about__info-item">
+                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                <span><strong>Location:</strong> Al-Faisal Town, Lahore Cantt</span>
+              </li>
+              <li class="about__info-item">
+                <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+                <span><strong>Degree:</strong> BS Computer Science (Post-ADP)</span>
+              </li>
+              <li class="about__info-item">
+                <i class="fa-solid fa-building-columns" aria-hidden="true"></i>
+                <span><strong>University:</strong> UMT Lahore (2024 – 2026)</span>
+              </li>
+              <li class="about__info-item">
+                <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                <span><strong>Email:</strong> abdullahtanveer940@gmail.com</span>
+              </li>
+            </ul>
+
+            <!-- CTA -->
+            <div class="about__cta">
+              <a href="assets/resume/Abdullah-CV.pdf" download="Abdullah-Tanveer-CV.pdf"
+                class="btn btn--primary" aria-label="Download Abdullah's resume">
+                <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>
+                Download Resume
+              </a>
+              <a href="#contact" class="btn btn--outline" aria-label="Contact Abdullah">
+                <i class="fa-solid fa-comments" aria-hidden="true"></i>
+                Let's Talk
+              </a>
+            </div>
+
+          </div>
+          <!-- END About Text -->
+
+        </div>
+        <!-- END About Grid -->
+
+      </div>
+    </section>
+    <!-- END ABOUT -->
+
+    <!-- ==========================================================
+         SECTION 3 — EDUCATION
+         Animated vertical timeline with two university entries
+    ========================================================== -->
+    <section id="education" class="education section" aria-label="Education history">
+      <div class="container">
+
+        <!-- Section Header -->
+        <div class="section__header" data-aos="fade-up">
+          <span class="section__badge">Academic Background</span>
+          <h2 class="section__title">My <span class="gradient-text">Education</span></h2>
+          <p class="section__subtitle">
+            Building a strong Computer Science foundation through dedicated academic study
+          </p>
+        </div>
+
+        <!-- Education Timeline -->
+        <ol class="timeline" role="list" aria-label="Education timeline">
+
+          <!-- ── Entry 1: UMT (current / latest) ──────────────── -->
+          <li class="timeline__item timeline__item--left"
+            data-aos="fade-right" data-aos-duration="800">
+
+            <div class="timeline__marker" aria-hidden="true">
+              <div class="timeline__dot">
+                <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+              </div>
+              <div class="timeline__connector"></div>
+            </div>
+
+            <article class="timeline__card card" aria-label="BS Computer Science at UMT">
+              <!-- Date Badge -->
+              <span class="timeline__date badge badge--primary">2024 – 2026</span>
+
+              <!-- University Logo Placeholder -->
+              <div class="timeline__logo" aria-hidden="true">
+                <i class="fa-solid fa-building-columns"></i>
+              </div>
+
+              <h3 class="timeline__degree">BS Computer Science (Post-ADP)</h3>
+              <h4 class="timeline__university">
+                University of Management and Technology (UMT), Lahore
+              </h4>
+
+              <p class="timeline__desc">
+                Currently pursuing a Bachelor's in Computer Science with a focus on
+                Artificial Intelligence, Software Engineering, and advanced computing.
+                Developing practical skills through AI-based projects, full-stack
+                development, and technical coursework.
+              </p>
+
+              <!-- Focus Areas -->
+              <ul class="timeline__tags" role="list" aria-label="Focus areas">
+                <li><span class="badge badge--outline">Artificial Intelligence</span></li>
+                <li><span class="badge badge--outline">Software Engineering</span></li>
+                <li><span class="badge badge--outline">Machine Learning</span></li>
+                <li><span class="badge badge--outline">Advanced Computing</span></li>
+                <li><span class="badge badge--outline">Full Stack Development</span></li>
+              </ul>
+
+              <!-- Status -->
+              <div class="timeline__status">
+                <span class="status-dot status-dot--active" aria-hidden="true"></span>
+                <span>Currently Enrolled</span>
+              </div>
+            </article>
+
+          </li>
+          <!-- END UMT -->
+
+          <!-- ── Entry 2: Riphah International University ───────── -->
+          <li class="timeline__item timeline__item--right"
+            data-aos="fade-left" data-aos-duration="800" data-aos-delay="150">
+
+            <div class="timeline__marker" aria-hidden="true">
+              <div class="timeline__dot">
+                <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+              </div>
+            </div>
+
+            <article class="timeline__card card" aria-label="ADP Computer Science at Riphah">
+              <!-- Date Badge -->
+              <span class="timeline__date badge badge--secondary">2022 – 2024</span>
+
+              <!-- University Logo Placeholder -->
+              <div class="timeline__logo" aria-hidden="true">
+                <i class="fa-solid fa-building-columns"></i>
+              </div>
+
+              <h3 class="timeline__degree">
+                Associate Degree Program in Computer Science (ADP)
+              </h3>
+              <h4 class="timeline__university">
+                Riphah International University, Lahore
+              </h4>
+
+              <p class="timeline__desc">
+                Studied core Computer Science concepts including Programming, Databases,
+                Networks, and Software Development. Built a strong foundational knowledge
+                base through academic projects and practical hands-on assignments.
+              </p>
+
+              <!-- Subjects Studied -->
+              <ul class="timeline__tags" role="list" aria-label="Subjects studied">
+                <li><span class="badge badge--outline">Programming Fundamentals</span></li>
+                <li><span class="badge badge--outline">Database Systems</span></li>
+                <li><span class="badge badge--outline">Computer Networks</span></li>
+                <li><span class="badge badge--outline">Software Development</span></li>
+                <li><span class="badge badge--outline">Data Structures</span></li>
+              </ul>
+
+              <!-- Status -->
+              <div class="timeline__status">
+                <span class="status-dot status-dot--done" aria-hidden="true"></span>
+                <span>Completed — 2024</span>
+              </div>
+            </article>
+
+          </li>
+          <!-- END Riphah -->
+
+        </ol>
+        <!-- END Timeline -->
+
+      </div>
+    </section>
+    <!-- END EDUCATION -->
+
+    <!-- ==========================================================
+         SECTION 4 — WORK EXPERIENCE
+         Timeline with two real internship entries from CV
+    ========================================================== -->
+    <section id="experience" class="experience section" aria-label="Work experience">
+      <div class="container">
+
+        <!-- Section Header -->
+        <div class="section__header" data-aos="fade-up">
+          <span class="section__badge">Work History</span>
+          <h2 class="section__title">My <span class="gradient-text">Experience</span></h2>
+          <p class="section__subtitle">
+            Real-world internship experience gained while studying
+          </p>
+        </div>
+
+        <!-- Experience Timeline -->
+        <ol class="timeline" role="list" aria-label="Work experience timeline">
+
+          <!-- ── Entry 1: RT1808 Growth Hacking Internship ─────── -->
+          <li class="timeline__item timeline__item--left"
+            data-aos="fade-right" data-aos-duration="800">
+
+            <div class="timeline__marker" aria-hidden="true">
+              <div class="timeline__dot">
+                <i class="fa-solid fa-network-wired" aria-hidden="true"></i>
+              </div>
+              <div class="timeline__connector"></div>
+            </div>
+
+            <article class="timeline__card card"
+              aria-label="Growth Hacking Internship at RT1808">
+              <!-- Date -->
+              <span class="timeline__date badge badge--primary">Nov 2025 – Jan 2026</span>
+
+              <!-- Company Icon Placeholder -->
+              <div class="timeline__company-icon" aria-hidden="true">
+                <i class="fa-solid fa-briefcase"></i>
+              </div>
+
+              <h3 class="timeline__role">Growth Hacking Internship</h3>
+              <h4 class="timeline__company">RT1808</h4>
+
+              <p class="timeline__desc">
+                Gained foundational exposure to enterprise networking and IT support during
+                this internship. Worked under supervision to assist the technical team with
+                day-to-day network operations and system support.
+              </p>
+
+              <!-- Responsibilities -->
+              <ul class="timeline__responsibilities" role="list"
+                aria-label="Responsibilities at RT1808">
+                <li>
+                  <i class="fa-solid fa-check-circle" aria-hidden="true"></i>
+                  Assisted in basic network configuration and troubleshooting of
+                  connectivity issues
+                </li>
+                <li>
+                  <i class="fa-solid fa-check-circle" aria-hidden="true"></i>
+                  Learned fundamentals of enterprise networking, IP configuration,
+                  and network device management
+                </li>
+                <li>
+                  <i class="fa-solid fa-check-circle" aria-hidden="true"></i>
+                  Performed basic system and network support tasks under supervision
+                </li>
+              </ul>
+
+              <!-- Skills Used -->
+              <ul class="timeline__tags" role="list" aria-label="Skills used">
+                <li><span class="badge badge--outline">Network Configuration</span></li>
+                <li><span class="badge badge--outline">IP Configuration</span></li>
+                <li><span class="badge badge--outline">Enterprise Networking</span></li>
+                <li><span class="badge badge--outline">Troubleshooting</span></li>
+                <li><span class="badge badge--outline">Network Support</span></li>
+              </ul>
+
+            </article>
+          </li>
+          <!-- END RT1808 -->
+
+          <!-- ── Entry 2: LA Digital Agency ───────────────────── -->
+          <li class="timeline__item timeline__item--right"
+            data-aos="fade-left" data-aos-duration="800" data-aos-delay="150">
+
+            <div class="timeline__marker" aria-hidden="true">
+              <div class="timeline__dot">
+                <i class="fa-solid fa-building" aria-hidden="true"></i>
+              </div>
+            </div>
+
+            <article class="timeline__card card"
+              aria-label="Administrative role at LA Digital Agency">
+              <!-- Date -->
+              <span class="timeline__date badge badge--secondary">Jul 2025 – Oct 2025</span>
+
+              <!-- Company Icon Placeholder -->
+              <div class="timeline__company-icon" aria-hidden="true">
+                <i class="fa-solid fa-briefcase"></i>
+              </div>
+
+              <h3 class="timeline__role">Office & Administrative Assistant</h3>
+              <h4 class="timeline__company">LA Digital Agency, Lahore</h4>
+
+              <p class="timeline__desc">
+                Supported the operations team at a digital agency in Lahore. Responsibilities
+                spanned executive support, logistics coordination, and ensuring smooth
+                day-to-day office operations.
+              </p>
+
+              <!-- Responsibilities -->
+              <ul class="timeline__responsibilities" role="list"
+                aria-label="Responsibilities at LA Digital Agency">
+                <li>
+                  <i class="fa-solid fa-check-circle" aria-hidden="true"></i>
+                  Managed executive calendars, scheduled meetings, and coordinated
+                  travel arrangements
+                </li>
+                <li>
+                  <i class="fa-solid fa-check-circle" aria-hidden="true"></i>
+                  Maintained office supplies inventory and ordered supplies as needed,
+                  optimising cost efficiency
+                </li>
+                <li>
+                  <i class="fa-solid fa-check-circle" aria-hidden="true"></i>
+                  Assisted in organising company events, ensuring seamless execution
+                </li>
+              </ul>
+
+              <!-- Skills Used -->
+              <ul class="timeline__tags" role="list" aria-label="Skills demonstrated">
+                <li><span class="badge badge--outline">Calendar Management</span></li>
+                <li><span class="badge badge--outline">Event Coordination</span></li>
+                <li><span class="badge badge--outline">Inventory Management</span></li>
+                <li><span class="badge badge--outline">Office Administration</span></li>
+              </ul>
+
+            </article>
+          </li>
+          <!-- END LA Digital Agency -->
+
+        </ol>
+        <!-- END Experience Timeline -->
+
+      </div>
+    </section>
+    <!-- END EXPERIENCE -->
+
+    <!-- ==========================================================
+         SECTION 5 — SKILLS
+         Categorised skill cards with animated progress bars
+    ========================================================== -->
+    <section id="skills" class="skills section" aria-label="Technical and soft skills">
+      <div class="container">
+
+        <!-- Section Header -->
+        <div class="section__header" data-aos="fade-up">
+          <span class="section__badge">What I Work With</span>
+          <h2 class="section__title">My <span class="gradient-text">Skills</span></h2>
+          <p class="section__subtitle">
+            Technologies and tools I've learned through coursework, projects, and self-study
+          </p>
+        </div>
+
+        <!-- Skills Grid: one card per category -->
+        <div class="skills__grid">
+
+          <!-- ── Category 1: Frontend ──────────────────────────── -->
+          <article class="skill-category card" data-aos="fade-up" data-aos-delay="0"
+            aria-label="Frontend skills">
+            <div class="skill-category__header">
+              <div class="skill-category__icon">
+                <i class="fa-solid fa-display" aria-hidden="true"></i>
+              </div>
+              <h3 class="skill-category__title">Frontend</h3>
+            </div>
+            <ul class="skill-list" role="list">
+              <li class="skill-item">
+                <div class="skill-item__info">
+                  <i class="fa-brands fa-html5" aria-hidden="true"></i>
+                  <span>HTML5</span>
+                  <span class="skill-item__percent" aria-label="80 percent">80%</span>
+                </div>
+                <div class="skill-bar" role="progressbar" aria-valuenow="80"
+                  aria-valuemin="0" aria-valuemax="100" aria-label="HTML5 skill level 80%">
+                  <div class="skill-bar__fill" data-percent="80"></div>
+                </div>
+              </li>
+              <li class="skill-item">
+                <div class="skill-item__info">
+                  <i class="fa-brands fa-css3-alt" aria-hidden="true"></i>
+                  <span>CSS3</span>
+                  <span class="skill-item__percent" aria-label="75 percent">75%</span>
+                </div>
+                <div class="skill-bar" role="progressbar" aria-valuenow="75"
+                  aria-valuemin="0" aria-valuemax="100" aria-label="CSS3 skill level 75%">
+                  <div class="skill-bar__fill" data-percent="75"></div>
+                </div>
+              </li>
+              <li class="skill-item">
+                <div class="skill-item__info">
+                  <i class="fa-brands fa-js" aria-hidden="true"></i>
+                  <span>JavaScript (ES6)</span>
+                  <span class="skill-item__percent" aria-label="70 percent">70%</span>
+                </div>
+                <div class="skill-bar" role="progressbar" aria-valuenow="70"
+                  aria-valuemin="0" aria-valuemax="100" aria-label="JavaScript skill level 70%">
+                  <div class="skill-bar__fill" data-percent="70"></div>
+                </div>
+              </li>
+              <li class="skill-item">
+                <div class="skill-item__info">
+                  <i class="fa-brands fa-react" aria-hidden="true"></i>
+                  <span>React.js</span>
+                  <span class="skill-item__percent" aria-label="65 percent">65%</span>
+                </div>
+                <div class="skill-bar" role="progressbar" aria-valuenow="65"
+                  aria-valuemin="0" aria-valuemax="100" aria-label="React skill level 65%">
+                  <div class="skill-bar__fill" data-percent="65"></div>
+                </div>
+              </li>
+            </ul>
+          </article>
+
+          <!-- ── Category 2: Backend ───────────────────────────── -->
+          <article class="skill-category card" data-aos="fade-up" data-aos-delay="100"
+            aria-label="Backend skills">
+            <div class="skill-category__header">
+              <div class="skill-category__icon">
+                <i class="fa-solid fa-server" aria-hidden="true"></i>
+              </div>
+              <h3 class="skill-category__title">Backend</h3>
+            </div>
+            <ul class="skill-list" role="list">
+              <li class="skill-item">
+                <div class="skill-item__info">
+                  <i class="fa-brands fa-node-js" aria-hidden="true"></i>
+                  <span>Node.js</span>
+                  <span class="skill-item__percent">60%</span>
+                </div>
+                <div class="skill-bar" role="progressbar" aria-valuenow="60"
+                  aria-valuemin="0" aria-valuemax="100" aria-label="Node.js skill level 60%">
+                  <div class="skill-bar__fill" data-percent="60"></div>
+                </div>
+              </li>
+              <li class="skill-item">
+                <div class="skill-item__info">
+                  <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+                  <span>Express.js</span>
+                  <span class="skill-item__percent">60%</span>
+                </div>
+                <div class="skill-bar" role="progressbar" aria-valuenow="60"
+                  aria-valuemin="0" aria-valuemax="100" aria-label="Express.js skill level 60%">
+                  <div class="skill-bar__fill" data-percent="60"></div>
+                </div>
+              </li>
+              <li class="skill-item">
+                <div class="skill-item__info">
+                  <i class="fa-solid fa-plug" aria-hidden="true"></i>
+                  <span>REST APIs</span>
+                  <span class="skill-item__percent">65%</span>
+                </div>
+                <div class="skill-bar" role="progressbar" aria-valuenow="65"
+                  aria-valuemin="0" aria-valuemax="100" aria-label="REST API skill level 65%">
+                  <div class="skill-bar__fill" data-percent="65"></div>
+                </div>
+              </li>
+              <li class="skill-item">
+                <div class="skill-item__info">
+                  <i class="fa-solid fa-database" aria-hidden="true"></i>
+                  <span>MongoDB</span>
+                  <span class="skill-item__percent">60%</span>
+                </div>
+                <div class="skill-bar" role="progressbar" aria-valuenow="60"
+                  aria-valuemin="0" aria-valuemax="100" aria-label="MongoDB skill level 60%">
+                  <div class="skill-bar__fill" data-percent="60"></div>
+                </div>
+              </li>
+            </ul>
+          </article>
+
+          <!-- ── Category 3: Programming ───────────────────────── -->
+          <article class="skill-category card" data-aos="fade-up" data-aos-delay="200"
+            aria-label="Programming skills">
+            <div class="skill-category__header">
+              <div class="skill-category__icon">
+                <i class="fa-solid fa-code" aria-hidden="true"></i>
+              </div>
+              <h3 class="skill-category__title">Programming</h3>
+            </div>
+            <ul class="skill-list" role="list">
+              <li class="skill-item">
+                <div class="skill-item__info">
+                  <i class="fa-brands fa-python" aria-hidden="true"></i>
+                  <span>Python</span>
+                  <span class="skill-item__percent">75%</span>
+                </div>
+                <div class="skill-bar" role="progressbar" aria-valuenow="75"
+                  aria-valuemin="0" aria-valuemax="100" aria-label="Python skill level 75%">
+                  <div class="skill-bar__fill" data-percent="75"></div>
+                </div>
+              </li>
+              <li class="skill-item">
+                <div class="skill-item__info">
+                  <i class="fa-brands fa-js" aria-hidden="true"></i>
+                  <span>JavaScript</span>
+                  <span class="skill-item__percent">70%</span>
+                </div>
+                <div class="skill-bar" role="progressbar" aria-valuenow="70"
+                  aria-valuemin="0" aria-valuemax="100" aria-label="JavaScript skill level 70%">
+                  <div class="skill-bar__fill" data-percent="70"></div>
+                </div>
+              </li>
+            </ul>
+          </article>
+
+          <!-- ── Category 4: AI & Machine Learning ──────────────── -->
+          <article class="skill-category card" data-aos="fade-up" data-aos-delay="300"
+            aria-label="AI and Machine Learning skills">
+            <div class="skill-category__header">
+              <div class="skill-category__icon">
+                <i class="fa-solid fa-robot" aria-hidden="true"></i>
+              </div>
+              <h3 class="skill-category__title">AI / ML</h3>
+            </div>
+            <ul class="skill-list" role="list">
+              <li class="skill-item">
+                <div class="skill-item__info">
+                  <i class="fa-solid fa-brain" aria-hidden="true"></i>
+                  <span>Machine Learning</span>
+                  <span class="skill-item__percent">65%</span>
+                </div>
+                <div class="skill-bar" role="progressbar" aria-valuenow="65"
+                  aria-valuemin="0" aria-valuemax="100" aria-label="Machine Learning skill 65%">
+                  <div class="skill-bar__fill" data-percent="65"></div>
+                </div>
+              </li>
+              <li class="skill-item">
+                <div class="skill-item__info">
+                  <i class="fa-solid fa-microchip" aria-hidden="true"></i>
+                  <span>Deep Learning</span>
+                  <span class="skill-item__percent">60%</span>
+                </div>
+                <div class="skill-bar" role="progressbar" aria-valuenow="60"
+                  aria-valuemin="0" aria-valuemax="100" aria-label="Deep Learning skill 60%">
+                  <div class="skill-bar__fill" data-percent="60"></div>
+                </div>
+              </li>
+              <li class="skill-item">
+                <div class="skill-item__info">
+                  <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                  <span>Computer Vision</span>
+                  <span class="skill-item__percent">70%</span>
+                </div>
+                <div class="skill-bar" role="progressbar" aria-valuenow="70"
+                  aria-valuemin="0" aria-valuemax="100" aria-label="Computer Vision skill 70%">
+                  <div class="skill-bar__fill" data-percent="70"></div>
+                </div>
+              </li>
+              <li class="skill-item">
+                <div class="skill-item__info">
+                  <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+                  <span>Prompt Engineering</span>
+                  <span class="skill-item__percent">80%</span>
+                </div>
+                <div class="skill-bar" role="progressbar" aria-valuenow="80"
+                  aria-valuemin="0" aria-valuemax="100" aria-label="Prompt Engineering skill 80%">
+                  <div class="skill-bar__fill" data-percent="80"></div>
+                </div>
+              </li>
+            </ul>
+          </article>
+
+          <!-- ── Category 5: Developer Tools ───────────────────── -->
+          <article class="skill-category card" data-aos="fade-up" data-aos-delay="400"
+            aria-label="Developer tools">
+            <div class="skill-category__header">
+              <div class="skill-category__icon">
+                <i class="fa-solid fa-wrench" aria-hidden="true"></i>
+              </div>
+              <h3 class="skill-category__title">Developer Tools</h3>
+            </div>
+            <ul class="skill-list" role="list">
+              <li class="skill-item">
+                <div class="skill-item__info">
+                  <i class="fa-brands fa-git-alt" aria-hidden="true"></i>
+                  <span>Git</span>
+                  <span class="skill-item__percent">70%</span>
+                </div>
+                <div class="skill-bar" role="progressbar" aria-valuenow="70"
+                  aria-valuemin="0" aria-valuemax="100" aria-label="Git skill level 70%">
+                  <div class="skill-bar__fill" data-percent="70"></div>
+                </div>
+              </li>
+              <li class="skill-item">
+                <div class="skill-item__info">
+                  <i class="fa-brands fa-github" aria-hidden="true"></i>
+                  <span>GitHub</span>
+                  <span class="skill-item__percent">70%</span>
+                </div>
+                <div class="skill-bar" role="progressbar" aria-valuenow="70"
+                  aria-valuemin="0" aria-valuemax="100" aria-label="GitHub skill level 70%">
+                  <div class="skill-bar__fill" data-percent="70"></div>
+                </div>
+              </li>
+              <li class="skill-item">
+                <div class="skill-item__info">
+                  <i class="fa-solid fa-code" aria-hidden="true"></i>
+                  <span>VS Code / Kiro IDE</span>
+                  <span class="skill-item__percent">85%</span>
+                </div>
+                <div class="skill-bar" role="progressbar" aria-valuenow="85"
+                  aria-valuemin="0" aria-valuemax="100" aria-label="VS Code skill level 85%">
+                  <div class="skill-bar__fill" data-percent="85"></div>
+                </div>
+              </li>
+            </ul>
+          </article>
+
+          <!-- ── Category 6: Soft Skills ───────────────────────── -->
+          <article class="skill-category card" data-aos="fade-up" data-aos-delay="500"
+            aria-label="Soft skills">
+            <div class="skill-category__header">
+              <div class="skill-category__icon">
+                <i class="fa-solid fa-users" aria-hidden="true"></i>
+              </div>
+              <h3 class="skill-category__title">Soft Skills</h3>
+            </div>
+            <ul class="skill-list" role="list">
+              <li class="skill-item">
+                <div class="skill-item__info">
+                  <i class="fa-solid fa-puzzle-piece" aria-hidden="true"></i>
+                  <span>Problem Solving</span>
+                  <span class="skill-item__percent">85%</span>
+                </div>
+                <div class="skill-bar" role="progressbar" aria-valuenow="85"
+                  aria-valuemin="0" aria-valuemax="100" aria-label="Problem Solving 85%">
+                  <div class="skill-bar__fill" data-percent="85"></div>
+                </div>
+              </li>
+              <li class="skill-item">
+                <div class="skill-item__info">
+                  <i class="fa-solid fa-comments" aria-hidden="true"></i>
+                  <span>Communication</span>
+                  <span class="skill-item__percent">80%</span>
+                </div>
+                <div class="skill-bar" role="progressbar" aria-valuenow="80"
+                  aria-valuemin="0" aria-valuemax="100" aria-label="Communication 80%">
+                  <div class="skill-bar__fill" data-percent="80"></div>
+                </div>
+              </li>
+              <li class="skill-item">
+                <div class="skill-item__info">
+                  <i class="fa-solid fa-people-group" aria-hidden="true"></i>
+                  <span>Teamwork</span>
+                  <span class="skill-item__percent">80%</span>
+                </div>
+                <div class="skill-bar" role="progressbar" aria-valuenow="80"
+                  aria-valuemin="0" aria-valuemax="100" aria-label="Teamwork 80%">
+                  <div class="skill-bar__fill" data-percent="80"></div>
+                </div>
+              </li>
+              <li class="skill-item">
+                <div class="skill-item__info">
+                  <i class="fa-solid fa-book-open-reader" aria-hidden="true"></i>
+                  <span>Continuous Learning</span>
+                  <span class="skill-item__percent">95%</span>
+                </div>
+                <div class="skill-bar" role="progressbar" aria-valuenow="95"
+                  aria-valuemin="0" aria-valuemax="100" aria-label="Continuous Learning 95%">
+                  <div class="skill-bar__fill" data-percent="95"></div>
+                </div>
+              </li>
+            </ul>
+          </article>
+
+        </div>
+        <!-- END Skills Grid -->
+
+      </div>
+    </section>
+    <!-- END SKILLS -->
+
+    <!-- ==========================================================
+         SECTION 6 — PROJECTS
+         Filterable premium project cards from CV
+    ========================================================== -->
+    <section id="projects" class="projects section" aria-label="Academic and personal projects">
+      <div class="container">
+
+        <!-- Section Header -->
+        <div class="section__header" data-aos="fade-up">
+          <span class="section__badge">What I've Built</span>
+          <h2 class="section__title">My <span class="gradient-text">Projects</span></h2>
+          <p class="section__subtitle">
+            Real projects built using AI, Computer Vision, and Full Stack technologies
+          </p>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="projects__filters" role="group" aria-label="Filter projects by category"
+          data-aos="fade-up" data-aos-delay="100">
+          <button class="filter-btn filter-btn--active" data-filter="all"
+            type="button" aria-pressed="true">All Projects</button>
+          <button class="filter-btn" data-filter="ai"
+            type="button" aria-pressed="false">AI / ML</button>
+          <button class="filter-btn" data-filter="computer-vision"
+            type="button" aria-pressed="false">Computer Vision</button>
+        </div>
+
+        <!-- Projects Grid -->
+        <div class="projects__grid" id="projectsGrid">
+
+          <!-- ── Project 1: DeepFakeShield ────────────────────── -->
+          <article class="project-card card" data-category="ai computer-vision"
+            data-aos="fade-up" data-aos-delay="0"
+            aria-label="DeepFakeShield — AI-based deepfake detection system">
+
+            <!-- Project Image / Visual Placeholder -->
+            <div class="project-card__image">
+              <div class="project-card__placeholder" aria-hidden="true">
+                <i class="fa-solid fa-shield-halved"></i>
+              </div>
+              <!-- Overlay with quick links -->
+              <div class="project-card__overlay" aria-hidden="true">
+                <a href="#" target="_blank" rel="noopener noreferrer"
+                  class="project-card__overlay-btn" aria-label="View DeepFakeShield on GitHub">
+                  <i class="fa-brands fa-github"></i>
+                </a>
+                <a href="#" target="_blank" rel="noopener noreferrer"
+                  class="project-card__overlay-btn" aria-label="View DeepFakeShield live demo">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+              </div>
+              <!-- Category Badge -->
+              <span class="project-card__category-badge">AI / Computer Vision</span>
+            </div>
+
+            <!-- Project Info -->
+            <div class="project-card__body">
+
+              <!-- Accuracy Highlight Badge -->
+              <div class="project-card__highlight">
+                <i class="fa-solid fa-star" aria-hidden="true"></i>
+                <span>95.7% Validation Accuracy</span>
+              </div>
+
+              <h3 class="project-card__title">DeepFakeShield</h3>
+              <p class="project-card__subtitle">
+                AI-Based Image Deepfake Detection System
+              </p>
+              <p class="project-card__desc">
+                Developed a deepfake detection system using PyTorch, CNNs, and Computer Vision.
+                Served as Core Developer handling Backend API and AI Model Integration.
+                Optimised the XceptionNet model using cloud GPU training, achieving approximately
+                <strong>95.7% validation accuracy</strong>. Built a FastAPI backend with a
+                React/Vite dashboard for real-time image analysis.
+              </p>
+
+              <!-- Role -->
+              <p class="project-card__role">
+                <i class="fa-solid fa-user-tie" aria-hidden="true"></i>
+                <strong>Role:</strong> Core Developer (Backend API &amp; AI Model Integration)
+              </p>
+
+              <!-- Tech Stack -->
+              <ul class="project-card__stack" role="list" aria-label="Technologies used">
+                <li><span class="badge badge--primary">PyTorch</span></li>
+                <li><span class="badge badge--primary">CNNs</span></li>
+                <li><span class="badge badge--primary">XceptionNet</span></li>
+                <li><span class="badge badge--primary">FastAPI</span></li>
+                <li><span class="badge badge--primary">React / Vite</span></li>
+                <li><span class="badge badge--primary">Computer Vision</span></li>
+              </ul>
+
+              <!-- Action Buttons -->
+              <div class="project-card__actions">
+                <a href="#" target="_blank" rel="noopener noreferrer"
+                  class="btn btn--outline btn--sm" aria-label="View DeepFakeShield source on GitHub">
+                  <i class="fa-brands fa-github" aria-hidden="true"></i>
+                  GitHub
+                </a>
+                <a href="#" target="_blank" rel="noopener noreferrer"
+                  class="btn btn--primary btn--sm" aria-label="View DeepFakeShield live demo">
+                  <i class="fa-solid fa-play" aria-hidden="true"></i>
+                  Live Demo
+                </a>
+              </div>
+
+            </div>
+          </article>
+          <!-- END DeepFakeShield -->
+
+          <!-- ── Project 2: Hand Gesture Virtual Mouse ─────────── -->
+          <article class="project-card card" data-category="ai computer-vision"
+            data-aos="fade-up" data-aos-delay="150"
+            aria-label="Hand Gesture Controlled Virtual Mouse — Computer Vision project">
+
+            <!-- Project Image / Visual Placeholder -->
+            <div class="project-card__image">
+              <div class="project-card__placeholder" aria-hidden="true">
+                <i class="fa-solid fa-hand-pointer"></i>
+              </div>
+              <!-- Overlay -->
+              <div class="project-card__overlay" aria-hidden="true">
+                <a href="#" target="_blank" rel="noopener noreferrer"
+                  class="project-card__overlay-btn"
+                  aria-label="View Virtual Mouse project on GitHub">
+                  <i class="fa-brands fa-github"></i>
+                </a>
+                <a href="#" target="_blank" rel="noopener noreferrer"
+                  class="project-card__overlay-btn"
+                  aria-label="View Virtual Mouse live demo">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+              </div>
+              <span class="project-card__category-badge">Computer Vision</span>
+            </div>
+
+            <!-- Project Info -->
+            <div class="project-card__body">
+
+              <h3 class="project-card__title">Hand Gesture Virtual Mouse</h3>
+              <p class="project-card__subtitle">
+                Real-time Virtual Mouse Controlled via Hand Gestures
+              </p>
+              <p class="project-card__desc">
+                Built a real-time virtual mouse system that allows users to control
+                their computer using only hand gestures captured via a standard webcam.
+                Implemented hand tracking and gesture recognition using Computer Vision,
+                with pinch detection for click and select operations — no physical
+                mouse required.
+              </p>
+
+              <!-- Key Features -->
+              <ul class="project-card__features" role="list" aria-label="Key features">
+                <li>
+                  <i class="fa-solid fa-check" aria-hidden="true"></i>
+                  Real-time hand tracking with MediaPipe
+                </li>
+                <li>
+                  <i class="fa-solid fa-check" aria-hidden="true"></i>
+                  Gesture-based cursor movement via OpenCV
+                </li>
+                <li>
+                  <i class="fa-solid fa-check" aria-hidden="true"></i>
+                  Pinch detection for click and select
+                </li>
+                <li>
+                  <i class="fa-solid fa-check" aria-hidden="true"></i>
+                  Smooth cursor movement with PyAutoGUI
+                </li>
+              </ul>
+
+              <!-- Tech Stack -->
+              <ul class="project-card__stack" role="list" aria-label="Technologies used">
+                <li><span class="badge badge--secondary">Python</span></li>
+                <li><span class="badge badge--secondary">OpenCV</span></li>
+                <li><span class="badge badge--secondary">MediaPipe</span></li>
+                <li><span class="badge badge--secondary">PyAutoGUI</span></li>
+              </ul>
+
+              <!-- Action Buttons -->
+              <div class="project-card__actions">
+                <a href="#" target="_blank" rel="noopener noreferrer"
+                  class="btn btn--outline btn--sm"
+                  aria-label="View Virtual Mouse source on GitHub">
+                  <i class="fa-brands fa-github" aria-hidden="true"></i>
+                  GitHub
+                </a>
+                <a href="#" target="_blank" rel="noopener noreferrer"
+                  class="btn btn--primary btn--sm"
+                  aria-label="View Virtual Mouse live demo">
+                  <i class="fa-solid fa-play" aria-hidden="true"></i>
+                  Live Demo
+                </a>
+              </div>
+
+            </div>
+          </article>
+          <!-- END Virtual Mouse -->
+
+        </div>
+        <!-- END Projects Grid -->
+
+      </div>
+    </section>
+    <!-- END PROJECTS -->
+
+    <!-- ==========================================================
+         SECTION 7 — CERTIFICATIONS
+         Professional certification card
+    ========================================================== -->
+    <section id="certifications" class="certifications section"
+      aria-label="Professional certifications">
+      <div class="container">
+
+        <!-- Section Header -->
+        <div class="section__header" data-aos="fade-up">
+          <span class="section__badge">Professional Training</span>
+          <h2 class="section__title">My <span class="gradient-text">Certifications</span></h2>
+          <p class="section__subtitle">
+            Formal training and professional development courses completed
+          </p>
+        </div>
+
+        <!-- Certifications Grid -->
+        <div class="certs__grid">
+
+          <!-- ── Certificate: MERN Stack Diploma ──────────────── -->
+          <article class="cert-card card" data-aos="fade-up" data-aos-delay="0"
+            aria-label="Diploma in MERN Stack Development">
+
+            <!-- Card Top Bar (gradient accent) -->
+            <div class="cert-card__top-bar" aria-hidden="true"></div>
+
+            <!-- Icon -->
+            <div class="cert-card__icon" aria-hidden="true">
+              <i class="fa-solid fa-certificate"></i>
+            </div>
+
+            <!-- Certificate Info -->
+            <div class="cert-card__body">
+              <span class="cert-card__issuer">Issta Arfa Kareem Tower, Lahore</span>
+              <h3 class="cert-card__title">Diploma in MERN Stack Development</h3>
+              <p class="cert-card__desc">
+                Completed a professional full-stack web development diploma covering
+                the complete MERN stack. Gained practical experience in building
+                REST APIs, integrating frontend and backend, and deploying responsive
+                web applications.
+              </p>
+
+              <!-- Topics Covered -->
+              <div class="cert-card__topics">
+                <h4 class="cert-card__topics-heading">Topics Covered:</h4>
+                <ul class="cert-card__topic-list" role="list" aria-label="Topics covered">
+                  <li>
+                    <i class="fa-solid fa-leaf" aria-hidden="true"></i>
+                    MongoDB — NoSQL Database Design
+                  </li>
+                  <li>
+                    <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+                    Express.js — Server-side Framework
+                  </li>
+                  <li>
+                    <i class="fa-brands fa-react" aria-hidden="true"></i>
+                    React.js — Frontend UI Library
+                  </li>
+                  <li>
+                    <i class="fa-brands fa-node-js" aria-hidden="true"></i>
+                    Node.js — Backend Runtime
+                  </li>
+                  <li>
+                    <i class="fa-solid fa-plug" aria-hidden="true"></i>
+                    REST API Development
+                  </li>
+                  <li>
+                    <i class="fa-solid fa-mobile-screen" aria-hidden="true"></i>
+                    Responsive Web Applications
+                  </li>
+                  <li>
+                    <i class="fa-solid fa-arrows-left-right" aria-hidden="true"></i>
+                    Frontend &amp; Backend Integration
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Skill Tags -->
+              <ul class="cert-card__tags" role="list" aria-label="Skills from certification">
+                <li><span class="badge badge--primary">MongoDB</span></li>
+                <li><span class="badge badge--primary">Express.js</span></li>
+                <li><span class="badge badge--primary">React.js</span></li>
+                <li><span class="badge badge--primary">Node.js</span></li>
+                <li><span class="badge badge--primary">REST APIs</span></li>
+              </ul>
+
+            </div>
+          </article>
+          <!-- END MERN Certificate -->
+
+        </div>
+        <!-- END Certs Grid -->
+
+      </div>
+    </section>
+    <!-- END CERTIFICATIONS -->
+
+    <!-- ==========================================================
+         SECTION 8 — ACHIEVEMENTS & HONORS
+         Animated achievement cards + stat counters
+    ========================================================== -->
+    <section id="achievements" class="achievements section"
+      aria-label="Honors and achievements">
+      <div class="container">
+
+        <!-- Section Header -->
+        <div class="section__header" data-aos="fade-up">
+          <span class="section__badge">Honors &amp; Awards</span>
+          <h2 class="section__title">My <span class="gradient-text">Achievements</span></h2>
+          <p class="section__subtitle">
+            Recognition earned through national competitions and hackathons
+          </p>
+        </div>
+
+        <!-- Animated Stats Counter Row -->
+        <div class="stats-row" data-aos="fade-up" data-aos-delay="100"
+          aria-label="Key statistics">
+
+          <div class="stat-card" aria-label="2 projects built">
+            <span class="stat-card__number" data-target="2" id="statProjects">0</span>
+            <span class="stat-card__label">Projects Built</span>
+          </div>
+
+          <div class="stat-card" aria-label="2 hackathon achievements">
+            <span class="stat-card__number" data-target="2" id="statHackathons">0</span>
+            <span class="stat-card__label">Hackathon Wins</span>
+          </div>
+
+          <div class="stat-card" aria-label="1 professional certification">
+            <span class="stat-card__number" data-target="1" id="statCerts">0</span>
+            <span class="stat-card__label">Certifications</span>
+          </div>
+
+          <div class="stat-card" aria-label="96 percent maximum AI accuracy achieved">
+            <span class="stat-card__number" data-target="96" id="statAccuracy">0</span>
+            <span class="stat-card__label">Max AI Accuracy %</span>
+          </div>
+
+        </div>
+        <!-- END Stats Row -->
+
+        <!-- Achievement Cards -->
+        <div class="achievements__grid">
+
+          <!-- ── Achievement 1: COMPPEC 2026 ────────────────────── -->
+          <article class="achievement-card card" data-aos="fade-up" data-aos-delay="0"
+            aria-label="2nd Runner Up at COMPPEC 2026">
+
+            <!-- Trophy Icon -->
+            <div class="achievement-card__icon achievement-card__icon--bronze"
+              aria-hidden="true">
+              <i class="fa-solid fa-trophy"></i>
+            </div>
+
+            <!-- Position Badge -->
+            <span class="achievement-card__position badge badge--accent">
+              🥉 2nd Runner Up
+            </span>
+
+            <h3 class="achievement-card__title">Ideathon — COMPPEC 2026</h3>
+            <h4 class="achievement-card__org">
+              NUST College of Electrical and Mechanical Engineering, Rawalpindi
+            </h4>
+
+            <p class="achievement-card__desc">
+              Secured 3rd overall position at the <strong>23rd All Pakistan Computer
+              Project Exhibition and Competition (COMPPEC 2026)</strong>, one of Pakistan's
+              most prestigious national-level technology competitions hosted at NUST CEME,
+              Rawalpindi.
+            </p>
+
+            <!-- Tags -->
+            <ul class="achievement-card__tags" role="list" aria-label="Competition tags">
+              <li><span class="badge badge--outline">National Level</span></li>
+              <li><span class="badge badge--outline">Ideathon</span></li>
+              <li><span class="badge badge--outline">COMPPEC 2026</span></li>
+              <li><span class="badge badge--outline">NUST</span></li>
+            </ul>
+
+          </article>
+          <!-- END COMPPEC -->
+
+          <!-- ── Achievement 2: XR Hackathon 3.0 ──────────────── -->
+          <article class="achievement-card card" data-aos="fade-up" data-aos-delay="150"
+            aria-label="3rd Position at National AI Hackathon XR Hackathon 3.0">
+
+            <!-- Trophy Icon -->
+            <div class="achievement-card__icon achievement-card__icon--gold"
+              aria-hidden="true">
+              <i class="fa-solid fa-award"></i>
+            </div>
+
+            <!-- Position Badge -->
+            <span class="achievement-card__position badge badge--primary">
+              🏅 3rd Position
+            </span>
+
+            <h3 class="achievement-card__title">
+              National AI Hackathon — XR Hackathon 3.0
+            </h3>
+            <h4 class="achievement-card__org">
+              Forman Christian College University, Lahore
+            </h4>
+
+            <!-- Accuracy Highlight -->
+            <div class="achievement-card__highlight">
+              <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+              <span>96.4% Model Accuracy</span>
+            </div>
+
+            <p class="achievement-card__desc">
+              Developed an AI-based <strong>hand gesture recognition system</strong> for
+              alphabet detection using Computer Vision techniques. Built and trained the
+              model using <strong>Kaggle</strong> and <strong>Kiro IDE</strong>, achieving
+              an impressive <strong>96.4% accuracy</strong> in gesture classification at
+              a national-level AI hackathon.
+            </p>
+
+            <!-- Tags -->
+            <ul class="achievement-card__tags" role="list" aria-label="Technologies and tags">
+              <li><span class="badge badge--outline">AI Hackathon</span></li>
+              <li><span class="badge badge--outline">Computer Vision</span></li>
+              <li><span class="badge badge--outline">Kaggle</span></li>
+              <li><span class="badge badge--outline">Kiro IDE</span></li>
+              <li><span class="badge badge--outline">96.4% Accuracy</span></li>
+            </ul>
+
+          </article>
+          <!-- END XR Hackathon -->
+
+        </div>
+        <!-- END Achievements Grid -->
+
+      </div>
+    </section>
+    <!-- END ACHIEVEMENTS -->
+
+    <!-- ==========================================================
+         SECTION 9 — SERVICES
+         What Abdullah can offer (honest, student-level capabilities)
+    ========================================================== -->
+    <section id="services" class="services section" aria-label="Services offered">
+      <div class="container">
+
+        <!-- Section Header -->
+        <div class="section__header" data-aos="fade-up">
+          <span class="section__badge">What I Can Do</span>
+          <h2 class="section__title">My <span class="gradient-text">Services</span></h2>
+          <p class="section__subtitle">
+            Areas where I can contribute as an intern or junior developer
+          </p>
+        </div>
+
+        <!-- Services Grid -->
+        <div class="services__grid">
+
+          <!-- Service 1: Frontend Development -->
+          <article class="service-card card" data-aos="fade-up" data-aos-delay="0"
+            aria-label="Frontend Development service">
+            <div class="service-card__icon" aria-hidden="true">
+              <i class="fa-solid fa-display"></i>
+            </div>
+            <h3 class="service-card__title">Frontend Development</h3>
+            <p class="service-card__desc">
+              Building clean, interactive user interfaces using HTML5, CSS3, and
+              JavaScript. Creating component-based UIs with React.js and ensuring
+              smooth user experiences across devices.
+            </p>
+            <ul class="service-card__points" role="list">
+              <li>HTML5 / CSS3 / JavaScript</li>
+              <li>React.js Components</li>
+              <li>Interactive UI Elements</li>
+            </ul>
+          </article>
+
+          <!-- Service 2: Responsive Web Design -->
+          <article class="service-card card" data-aos="fade-up" data-aos-delay="100"
+            aria-label="Responsive Web Design service">
+            <div class="service-card__icon" aria-hidden="true">
+              <i class="fa-solid fa-mobile-screen-button"></i>
+            </div>
+            <h3 class="service-card__title">Responsive Web Design</h3>
+            <p class="service-card__desc">
+              Designing and developing websites that work beautifully across all
+              screen sizes — from mobile phones to large desktop screens — using
+              modern CSS techniques and best practices.
+            </p>
+            <ul class="service-card__points" role="list">
+              <li>Mobile-First Approach</li>
+              <li>Flexbox &amp; CSS Grid</li>
+              <li>Cross-Browser Compatibility</li>
+            </ul>
+          </article>
+
+          <!-- Service 3: JavaScript Development -->
+          <article class="service-card card" data-aos="fade-up" data-aos-delay="200"
+            aria-label="JavaScript Development service">
+            <div class="service-card__icon" aria-hidden="true">
+              <i class="fa-brands fa-js"></i>
+            </div>
+            <h3 class="service-card__title">JavaScript Development</h3>
+            <p class="service-card__desc">
+              Writing clean, modern ES6+ JavaScript for interactive web experiences.
+              Implementing DOM manipulation, event handling, API calls, and
+              asynchronous programming patterns.
+            </p>
+            <ul class="service-card__points" role="list">
+              <li>ES6+ Vanilla JavaScript</li>
+              <li>DOM Manipulation</li>
+              <li>Async / Fetch API</li>
+            </ul>
+          </article>
+
+          <!-- Service 4: REST API Integration -->
+          <article class="service-card card" data-aos="fade-up" data-aos-delay="300"
+            aria-label="REST API Integration service">
+            <div class="service-card__icon" aria-hidden="true">
+              <i class="fa-solid fa-plug"></i>
+            </div>
+            <h3 class="service-card__title">REST API Integration</h3>
+            <p class="service-card__desc">
+              Building and integrating RESTful APIs using Node.js, Express.js, and
+              connecting them to MongoDB databases. Working on full frontend-to-backend
+              data flows for complete web applications.
+            </p>
+            <ul class="service-card__points" role="list">
+              <li>Node.js / Express.js APIs</li>
+              <li>MongoDB Integration</li>
+              <li>Frontend-Backend Connection</li>
+            </ul>
+          </article>
+
+          <!-- Service 5: AI Application Development -->
+          <article class="service-card card" data-aos="fade-up" data-aos-delay="400"
+            aria-label="AI Application Development service">
+            <div class="service-card__icon" aria-hidden="true">
+              <i class="fa-solid fa-robot"></i>
+            </div>
+            <h3 class="service-card__title">AI Application Development</h3>
+            <p class="service-card__desc">
+              Developing AI-powered applications using Python, PyTorch, and Computer
+              Vision libraries. Building and training deep learning models for image
+              classification, gesture recognition, and visual analysis tasks.
+            </p>
+            <ul class="service-card__points" role="list">
+              <li>Python / PyTorch Models</li>
+              <li>Computer Vision (OpenCV)</li>
+              <li>Deep Learning Integration</li>
+            </ul>
+          </article>
+
+          <!-- Service 6: MERN Stack Development -->
+          <article class="service-card card" data-aos="fade-up" data-aos-delay="500"
+            aria-label="MERN Stack Development service">
+            <div class="service-card__icon" aria-hidden="true">
+              <i class="fa-solid fa-layer-group"></i>
+            </div>
+            <h3 class="service-card__title">MERN Stack Development</h3>
+            <p class="service-card__desc">
+              End-to-end web application development using the MERN stack —
+              MongoDB, Express.js, React.js, and Node.js. Building full-stack
+              solutions from database design to user interface.
+            </p>
+            <ul class="service-card__points" role="list">
+              <li>MongoDB + Express.js Backend</li>
+              <li>React.js Frontend</li>
+              <li>Full-Stack Integration</li>
+            </ul>
+          </article>
+
+        </div>
+        <!-- END Services Grid -->
+
+      </div>
+    </section>
+    <!-- END SERVICES -->
+
+    <!-- ==========================================================
+         SECTION 10 — CONTACT
+         Contact form with validation + contact info display
+    ========================================================== -->
+    <section id="contact" class="contact section" aria-label="Contact Abdullah">
+      <div class="container">
+
+        <!-- Section Header -->
+        <div class="section__header" data-aos="fade-up">
+          <span class="section__badge">Get In Touch</span>
+          <h2 class="section__title">Contact <span class="gradient-text">Me</span></h2>
+          <p class="section__subtitle">
+            Open to internship opportunities, collaborations, and learning conversations
+          </p>
+        </div>
+
+        <!-- Contact Layout: Info + Form -->
+        <div class="contact__grid">
+
+          <!-- Left: Contact Info -->
+          <aside class="contact__info" data-aos="fade-right" data-aos-duration="800"
+            aria-label="Contact information">
+
+            <h3 class="contact__info-heading">Let's Connect</h3>
+            <p class="contact__info-para">
+              I'm currently looking for internship opportunities in software development,
+              AI engineering, or full-stack development. Feel free to reach out —
+              I respond to every message.
+            </p>
+
+            <!-- Contact Details List -->
+            <ul class="contact__details" role="list" aria-label="Contact details">
+
+              <li class="contact__detail-item">
+                <div class="contact__detail-icon" aria-hidden="true">
+                  <i class="fa-solid fa-phone"></i>
+                </div>
+                <div class="contact__detail-text">
+                  <span class="contact__detail-label">Phone</span>
+                  <a href="tel:+923266287361" class="contact__detail-value"
+                    aria-label="Call Abdullah at 0326-6287361">
+                    0326-6287361
+                  </a>
+                </div>
+              </li>
+
+              <li class="contact__detail-item">
+                <div class="contact__detail-icon" aria-hidden="true">
+                  <i class="fa-solid fa-envelope"></i>
+                </div>
+                <div class="contact__detail-text">
+                  <span class="contact__detail-label">Email</span>
+                  <a href="mailto:abdullahtanveer940@gmail.com" class="contact__detail-value"
+                    aria-label="Email Abdullah at abdullahtanveer940@gmail.com">
+                    abdullahtanveer940@gmail.com
+                  </a>
+                </div>
+              </li>
+
+              <li class="contact__detail-item">
+                <div class="contact__detail-icon" aria-hidden="true">
+                  <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <div class="contact__detail-text">
+                  <span class="contact__detail-label">Location</span>
+                  <span class="contact__detail-value">
+                    Al-Faisal Town, Lahore Cantt, Pakistan
+                  </span>
+                </div>
+              </li>
+
+            </ul>
+            <!-- END Contact Details -->
+
+            <!-- Social Links -->
+            <div class="contact__socials" aria-label="Social media and professional profiles">
+              <h4 class="contact__socials-heading">Find me on:</h4>
+              <div class="contact__social-icons">
+
+                <a href="https://github.com/" target="_blank" rel="noopener noreferrer"
+                  class="social-icon social-icon--lg"
+                  aria-label="Visit Abdullah's GitHub profile">
+                  <i class="fa-brands fa-github" aria-hidden="true"></i>
+                </a>
+
+                <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer"
+                  class="social-icon social-icon--lg"
+                  aria-label="Visit Abdullah's LinkedIn profile">
+                  <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+                </a>
+
+                <a href="mailto:abdullahtanveer940@gmail.com"
+                  class="social-icon social-icon--lg"
+                  aria-label="Send email to Abdullah">
+                  <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                </a>
+
+              </div>
+            </div>
+
+            <!-- Availability Badge -->
+            <div class="contact__availability">
+              <span class="status-dot status-dot--active" aria-hidden="true"></span>
+              <span>Available for internships &amp; junior roles</span>
+            </div>
+
+          </aside>
+          <!-- END Contact Info -->
+
+          <!-- Right: Contact Form -->
+          <div class="contact__form-wrap" data-aos="fade-left" data-aos-duration="800"
+            data-aos-delay="150">
+
+            <form id="contactForm" class="contact-form card"
+              novalidate
+              aria-label="Send a message to Abdullah">
+
+              <!-- Form Title -->
+              <h3 class="contact-form__heading">Send a Message</h3>
+
+              <!-- Row: Name + Email -->
+              <div class="contact-form__row">
+
+                <!-- Name Field -->
+                <div class="form-group">
+                  <label for="contactName" class="form-label">
+                    Full Name <span class="form-required" aria-hidden="true">*</span>
+                  </label>
+                  <div class="form-input-wrap">
+                    <i class="fa-solid fa-user form-input-icon" aria-hidden="true"></i>
+                    <input type="text" id="contactName" name="name"
+                      class="form-input" placeholder="Your full name"
+                      autocomplete="name"
+                      required
+                      aria-required="true"
+                      aria-describedby="nameError" />
+                  </div>
+                  <span id="nameError" class="form-error" role="alert" aria-live="polite"></span>
+                </div>
+
+                <!-- Email Field -->
+                <div class="form-group">
+                  <label for="contactEmail" class="form-label">
+                    Email Address <span class="form-required" aria-hidden="true">*</span>
+                  </label>
+                  <div class="form-input-wrap">
+                    <i class="fa-solid fa-envelope form-input-icon" aria-hidden="true"></i>
+                    <input type="email" id="contactEmail" name="email"
+                      class="form-input" placeholder="your@email.com"
+                      autocomplete="email"
+                      required
+                      aria-required="true"
+                      aria-describedby="emailError" />
+                  </div>
+                  <span id="emailError" class="form-error" role="alert" aria-live="polite"></span>
+                </div>
+
+              </div>
+              <!-- END Row -->
+
+              <!-- Subject Field -->
+              <div class="form-group">
+                <label for="contactSubject" class="form-label">
+                  Subject <span class="form-required" aria-hidden="true">*</span>
+                </label>
+                <div class="form-input-wrap">
+                  <i class="fa-solid fa-tag form-input-icon" aria-hidden="true"></i>
+                  <input type="text" id="contactSubject" name="subject"
+                    class="form-input" placeholder="What is this about?"
+                    required
+                    aria-required="true"
+                    aria-describedby="subjectError" />
+                </div>
+                <span id="subjectError" class="form-error" role="alert" aria-live="polite"></span>
+              </div>
+
+              <!-- Message Field -->
+              <div class="form-group">
+                <label for="contactMessage" class="form-label">
+                  Message <span class="form-required" aria-hidden="true">*</span>
+                </label>
+                <div class="form-input-wrap">
+                  <i class="fa-solid fa-pen form-input-icon form-input-icon--textarea"
+                    aria-hidden="true"></i>
+                  <textarea id="contactMessage" name="message"
+                    class="form-input form-textarea"
+                    placeholder="Tell me about the opportunity, project, or just say hello..."
+                    rows="5"
+                    required
+                    aria-required="true"
+                    aria-describedby="messageError"></textarea>
+                </div>
+                <span id="messageError" class="form-error" role="alert" aria-live="polite"></span>
+              </div>
+
+              <!-- Submit Button -->
+              <button type="submit" class="btn btn--primary btn--full" id="submitBtn"
+                aria-label="Send message">
+                <span class="btn__text">
+                  <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                  Send Message
+                </span>
+                <!-- Loading spinner (shown during submission) -->
+                <span class="btn__spinner" aria-hidden="true" hidden>
+                  <i class="fa-solid fa-circle-notch fa-spin"></i>
+                  Sending...
+                </span>
+              </button>
+
+              <!-- Form Status Messages -->
+              <div id="formSuccess" class="form-status form-status--success"
+                role="alert" aria-live="assertive" hidden>
+                <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                <span>Message sent successfully! I'll get back to you soon.</span>
+              </div>
+
+              <div id="formError" class="form-status form-status--error"
+                role="alert" aria-live="assertive" hidden>
+                <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+                <span>Something went wrong. Please try again or email me directly.</span>
+              </div>
+
+            </form>
+          </div>
+          <!-- END Contact Form -->
+
+        </div>
+        <!-- END Contact Grid -->
+
+      </div>
+    </section>
+    <!-- END CONTACT -->
+
+  </main>
+  <!-- END MAIN CONTENT -->
+
+  <!-- ============================================================
+       FOOTER
+       Quick links, social icons, back to top, copyright
+  ============================================================ -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+
+      <!-- Footer Top Grid -->
+      <div class="footer__grid">
+
+        <!-- Brand Column -->
+        <div class="footer__brand">
+          <a href="#hero" class="footer__logo" aria-label="Abdullah — Back to top">
+            Abdullah<span class="footer__logo-dot">.</span>
+          </a>
+          <p class="footer__tagline">
+            Computer Science Student · AI Enthusiast<br />
+            Aspiring Full Stack Developer
+          </p>
+          <!-- Social Icons -->
+          <div class="footer__socials" aria-label="Social media links">
+            <a href="https://github.com/" target="_blank" rel="noopener noreferrer"
+              class="social-icon" aria-label="Abdullah's GitHub profile">
+              <i class="fa-brands fa-github" aria-hidden="true"></i>
+            </a>
+            <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer"
+              class="social-icon" aria-label="Abdullah's LinkedIn profile">
+              <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+            </a>
+            <a href="mailto:abdullahtanveer940@gmail.com" class="social-icon"
+              aria-label="Email Abdullah">
+              <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+            </a>
+            <a href="tel:+923266287361" class="social-icon"
+              aria-label="Phone Abdullah">
+              <i class="fa-solid fa-phone" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Links Column -->
+        <nav class="footer__nav" aria-label="Footer quick links">
+          <h3 class="footer__nav-heading">Quick Links</h3>
+          <ul class="footer__nav-list" role="list">
+            <li><a href="#about"        class="footer__nav-link">About</a></li>
+            <li><a href="#education"    class="footer__nav-link">Education</a></li>
+            <li><a href="#experience"   class="footer__nav-link">Experience</a></li>
+            <li><a href="#skills"       class="footer__nav-link">Skills</a></li>
+            <li><a href="#projects"     class="footer__nav-link">Projects</a></li>
+            <li><a href="#achievements" class="footer__nav-link">Achievements</a></li>
+            <li><a href="#contact"      class="footer__nav-link">Contact</a></li>
+          </ul>
+        </nav>
+
+        <!-- Sections Column -->
+        <div class="footer__sections">
+          <h3 class="footer__nav-heading">Sections</h3>
+          <ul class="footer__nav-list" role="list">
+            <li><a href="#certifications" class="footer__nav-link">Certifications</a></li>
+            <li><a href="#services"       class="footer__nav-link">Services</a></li>
+            <li>
+              <a href="assets/resume/Abdullah-CV.pdf" download="Abdullah-Tanveer-CV.pdf"
+                class="footer__nav-link" aria-label="Download Abdullah's CV">
+                Download CV
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Contact Column -->
+        <address class="footer__contact" aria-label="Contact details">
+          <h3 class="footer__nav-heading">Contact</h3>
+          <ul class="footer__contact-list" role="list">
+            <li>
+              <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+              <a href="mailto:abdullahtanveer940@gmail.com">
+                abdullahtanveer940@gmail.com
+              </a>
+            </li>
+            <li>
+              <i class="fa-solid fa-phone" aria-hidden="true"></i>
+              <a href="tel:+923266287361">0326-6287361</a>
+            </li>
+            <li>
+              <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+              <span>Al-Faisal Town, Lahore Cantt</span>
+            </li>
+          </ul>
+        </address>
+
+      </div>
+      <!-- END Footer Top Grid -->
+
+      <!-- Footer Divider -->
+      <hr class="footer__divider" aria-hidden="true" />
+
+      <!-- Footer Bottom: Copyright + Back to Top -->
+      <div class="footer__bottom">
+        <p class="footer__copy">
+          &copy; <span id="currentYear"></span> Abdullah Tanveer. All rights reserved.
+        </p>
+        <p class="footer__credit">
+          Built with <i class="fa-solid fa-heart footer__heart" aria-label="love"></i>
+          using HTML5, CSS3 &amp; Vanilla JavaScript
+        </p>
+      </div>
+      <!-- END Footer Bottom -->
+
+    </div>
+  </footer>
+  <!-- END FOOTER -->
+
+  <!-- ============================================================
+       BACK TO TOP BUTTON
+       Appears after scrolling 300px
+  ============================================================ -->
+  <button id="backToTop" class="back-to-top" type="button"
+    aria-label="Scroll back to top of page" title="Back to top" hidden>
+    <i class="fa-solid fa-chevron-up" aria-hidden="true"></i>
+  </button>
+
+  <!-- ============================================================
+       EXTERNAL SCRIPTS (CDN)
+  ============================================================ -->
+
+  <!-- AOS — Animate on Scroll -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"
+    integrity="sha512-A7AYk1fGKX6S2SsHywmPkrnzTZHrgiVT7LcQnYXgtYmVqe0h91ohain5papqVQIpbIoiE9OFD7rNDrIbkE/y8w=="
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+  <!-- Typed.js — Typing animation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.1.0/typed.umd.js"
+    integrity="sha512-+2pW8xXU/rNr7VS+H62aqapfRpqFwnSQh9ap6THjsm41AxgA0MhFRtfrABS+Lx2KHJn82UOrnBKhjZOXpom2g=="
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+  <!-- Swiper.js -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <!-- ============================================================
+       PROJECT SCRIPTS (order matters)
+  ============================================================ -->
+  <script src="js/typing.js"></script>
+  <script src="js/scroll.js"></script>
+  <script src="js/script.js"></script>
+
+</body>
+</html>

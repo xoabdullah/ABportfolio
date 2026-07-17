@@ -1,0 +1,1808 @@
+/* ================================================================
+   ABDULLAH PORTFOLIO — responsive.css
+   All media queries for every breakpoint.
+   Mobile-first approach: base styles in style.css are for desktop.
+   This file overrides them for smaller screens top-down.
+
+   BREAKPOINTS:
+   ┌──────────────┬──────────────────────────────────────┐
+   │  max-1920px  │  Ultra-wide / large monitors         │
+   │  max-1440px  │  Standard desktop / large laptop     │
+   │  max-1024px  │  Tablet landscape / small laptop     │
+   │  max-768px   │  Tablet portrait                     │
+   │  max-425px   │  Mobile large                        │
+   │  max-375px   │  Mobile medium (iPhone)              │
+   │  max-320px   │  Mobile small                        │
+   └──────────────┴──────────────────────────────────────┘
+
+   TABLE OF CONTENTS
+   01. max-width: 1920px  — Ultra-wide clamp
+   02. max-width: 1440px  — Large desktop adjustments
+   03. max-width: 1024px  — Tablet landscape / small laptop
+   04. max-width: 768px   — Tablet portrait
+   05. max-width: 425px   — Mobile large
+   06. max-width: 375px   — Mobile medium
+   07. max-width: 320px   — Mobile small
+   08. Accessibility — prefers-reduced-motion
+================================================================ */
+
+
+/* ================================================================
+   01. MAX-WIDTH: 1920px
+   Ultra-wide screens — constrain content, scale up typography
+================================================================ */
+
+@media screen and (max-width: 1920px) {
+
+  /* Increase max container width slightly for ultra-wide */
+  .container {
+    max-width: 1400px;
+  }
+
+  /* Hero name can be larger on big screens */
+  .hero__title {
+    font-size: 5.5rem;
+  }
+
+  /* Section titles scale up */
+  .section__title {
+    font-size: 2.75rem;
+  }
+
+  /* Skills and services — 3 columns still fine */
+  .skills__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* Stats row — 4 columns with more padding */
+  .stats-row {
+    gap: 2rem;
+  }
+
+  /* Footer grid maintains 4 columns */
+  .footer__grid {
+    grid-template-columns: 2fr 1fr 1fr 1.5fr;
+  }
+
+}
+
+
+/* ================================================================
+   02. MAX-WIDTH: 1440px
+   Standard desktop / large laptop — default desktop target
+================================================================ */
+
+@media screen and (max-width: 1440px) {
+
+  /* Tighten container padding */
+  .container {
+    max-width: 1200px;
+    padding-inline: 2rem;
+  }
+
+  /* Hero title clamp keeps it readable */
+  .hero__title {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+  }
+
+  /* Section title slightly smaller */
+  .section__title {
+    font-size: 2.25rem;
+  }
+
+  /* About image wrap fits better */
+  .about__image-wrap {
+    width: 280px;
+    height: 280px;
+  }
+
+  /* Timeline max-width tighter */
+  .timeline {
+    max-width: 780px;
+  }
+
+  /* Skills grid — 3 cols still comfortable */
+  .skills__grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  /* Projects grid — 2 cols, slightly less gap */
+  .projects__grid {
+    gap: 1.5rem;
+  }
+
+  /* Services — 3 cols */
+  .services__grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  /* Footer grid */
+  .footer__grid {
+    gap: 2rem;
+  }
+
+}
+
+
+/* ================================================================
+   03. MAX-WIDTH: 1024px
+   Tablet landscape / small laptop
+   — hamburger menu appears
+   — multi-col grids become 2-col
+   — timeline becomes single column
+================================================================ */
+
+@media screen and (max-width: 1024px) {
+
+  /* ── Reduce section padding ──────────────────────────────────── */
+  .section {
+    padding-block: 5rem;
+  }
+
+  .section__header {
+    margin-bottom: 3rem;
+  }
+
+  /* ── Container ───────────────────────────────────────────────── */
+  .container {
+    padding-inline: 1.5rem;
+  }
+
+  /* ── Typography scale-down ───────────────────────────────────── */
+  .section__title {
+    font-size: 2rem;
+  }
+
+  .section__subtitle {
+    font-size: 1rem;
+  }
+
+  /* ── NAVBAR: hide desktop links, show hamburger ──────────────── */
+  .nav__list {
+    display: none;          /* hidden — mobile menu used instead */
+  }
+
+  .nav__hamburger {
+    display: flex;          /* show hamburger on tablet/mobile */
+  }
+
+  /* ── HERO ────────────────────────────────────────────────────── */
+  .hero__title {
+    font-size: clamp(2.25rem, 5.5vw, 3.5rem);
+  }
+
+  .hero__roles {
+    font-size: 1.25rem;
+  }
+
+  .hero__intro {
+    font-size: 1rem;
+    max-width: 480px;
+  }
+
+  .hero__cta {
+    gap: 0.75rem;
+  }
+
+  /* Reduce orb sizes on tablet */
+  .hero__orb--1 { width: 400px; height: 400px; }
+  .hero__orb--2 { width: 350px; height: 350px; }
+  .hero__orb--3 { width: 300px; height: 300px; }
+
+  /* ── ABOUT: stack to single column ──────────────────────────── */
+  .about__grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .about__visual {
+    order: -1;              /* image above text on tablet */
+  }
+
+  .about__image-wrap {
+    width: 240px;
+    height: 240px;
+    margin-inline: auto;
+  }
+
+  .about__stat-badge--top {
+    right: -8px;
+  }
+
+  .about__stat-badge--bottom {
+    left: -8px;
+  }
+
+  /* Passion grid — 2 columns instead of 3 */
+  .about__passions {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* ── TIMELINE: collapse to single centred column ─────────────── */
+  .timeline::before {
+    left: 28px;             /* move line to left side */
+  }
+
+  .timeline__item {
+    grid-template-columns: auto 1fr;  /* dot | card */
+    grid-template-rows: auto;
+  }
+
+  /* Both left and right items: dot on left, card fills right */
+  .timeline__item--left .timeline__card,
+  .timeline__item--right .timeline__card {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .timeline__item--left .timeline__marker,
+  .timeline__item--right .timeline__marker {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  /* Remove the invisible spacer pseudo-element */
+  .timeline__item--left .timeline__marker::after {
+    display: none;
+  }
+
+  .timeline__marker {
+    padding-top: 1.5rem;
+  }
+
+  .timeline__dot {
+    width: 44px;
+    height: 44px;
+    font-size: 1rem;
+  }
+
+  /* ── SKILLS: 2 columns ───────────────────────────────────────── */
+  .skills__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+
+  /* ── PROJECTS: 2 columns — stays same, but less gap ─────────── */
+  .projects__grid {
+    gap: 1.25rem;
+  }
+
+  /* ── CERTIFICATIONS grid ─────────────────────────────────────── */
+  .certs__grid {
+    grid-template-columns: 1fr;
+    max-width: 560px;
+  }
+
+  /* ── ACHIEVEMENTS: stats 2x2, cards 2 cols ──────────────────── */
+  .stats-row {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .achievements__grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  /* ── SERVICES: 2 columns ─────────────────────────────────────── */
+  .services__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+
+  /* ── CONTACT: stack to single column ────────────────────────── */
+  .contact__grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  /* Form row: side-by-side still works */
+  .contact-form__row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* ── FOOTER: 2x2 grid ────────────────────────────────────────── */
+  .footer__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+  }
+
+  /* Brand column takes full width on first row */
+  .footer__brand {
+    grid-column: 1 / -1;
+  }
+
+  /* ── STAT NUMBERS: smaller ───────────────────────────────────── */
+  .stat-card__number {
+    font-size: 2.5rem;
+  }
+
+}
+
+
+/* ================================================================
+   04. MAX-WIDTH: 768px
+   Tablet portrait
+   — single columns dominate
+   — hero fully centred
+   — font sizes drop another step
+   — cards take full width
+================================================================ */
+
+@media screen and (max-width: 768px) {
+
+  /* ── Global type & spacing ───────────────────────────────────── */
+  :root {
+    --nav-height: 64px;
+  }
+
+  .section {
+    padding-block: 4rem;
+  }
+
+  .section__header {
+    margin-bottom: 2.5rem;
+  }
+
+  .section__title {
+    font-size: 1.875rem;
+  }
+
+  .section__subtitle {
+    font-size: 0.9375rem;
+  }
+
+  .container {
+    padding-inline: 1.25rem;
+  }
+
+  /* ── LOADER ──────────────────────────────────────────────────── */
+  .loader__logo {
+    font-size: 3.5rem;
+  }
+
+  .loader__bar {
+    width: 160px;
+  }
+
+  /* ── MOBILE MENU links slightly smaller ──────────────────────── */
+  .mobile-menu__link {
+    font-size: 1.625rem;
+  }
+
+  /* ── HERO ────────────────────────────────────────────────────── */
+  .hero__content {
+    padding-top: 2rem;
+    padding-bottom: 6rem;
+  }
+
+  .hero__title {
+    font-size: clamp(2rem, 8vw, 3rem);
+    margin-bottom: 1rem;
+  }
+
+  .hero__roles {
+    font-size: 1.125rem;
+    min-height: 2.2rem;
+  }
+
+  .hero__intro {
+    font-size: 0.9375rem;
+    margin-bottom: 1.75rem;
+    max-width: 100%;
+  }
+
+  /* Stack CTA buttons vertically */
+  .hero__cta {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .hero__cta .btn {
+    width: 100%;
+    max-width: 300px;
+    justify-content: center;
+  }
+
+  .hero__socials {
+    gap: 0.75rem;
+  }
+
+  /* Shrink orbs so they don't dominate small screens */
+  .hero__orb--1 { width: 280px; height: 280px; opacity: 0.25; }
+  .hero__orb--2 { width: 240px; height: 240px; opacity: 0.2; }
+  .hero__orb--3 { width: 200px; height: 200px; opacity: 0.2; }
+
+  /* Floating shapes — hide on small tablet to reduce clutter */
+  .hero__shape--ring,
+  .hero__shape--line {
+    display: none;
+  }
+
+  /* Scroll indicator */
+  .hero__scroll-indicator {
+    bottom: 1.5rem;
+  }
+
+  /* ── ABOUT ───────────────────────────────────────────────────── */
+  .about__grid {
+    gap: 2.5rem;
+  }
+
+  .about__image-wrap {
+    width: 200px;
+    height: 200px;
+  }
+
+  .about__image-placeholder {
+    font-size: 3.5rem;
+  }
+
+  /* Stat badges — reposition so they don't overflow */
+  .about__stat-badge {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.7rem;
+  }
+
+  .about__stat-badge--top {
+    top: -8px;
+    right: -4px;
+  }
+
+  .about__stat-badge--bottom {
+    bottom: -8px;
+    left: -4px;
+  }
+
+  .about__heading {
+    font-size: 1.25rem;
+  }
+
+  .about__para {
+    font-size: 0.9375rem;
+  }
+
+  /* Passion grid — 2 columns */
+  .about__passions {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+  }
+
+  .about__passion-item {
+    font-size: 0.7rem;
+    padding: 0.4rem 0.6rem;
+  }
+
+  /* About CTA stacks */
+  .about__cta {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .about__cta .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* ── TIMELINE ────────────────────────────────────────────────── */
+  .timeline {
+    gap: 2rem;
+  }
+
+  .timeline__card {
+    padding: 1.25rem;
+  }
+
+  .timeline__degree,
+  .timeline__role {
+    font-size: 1rem;
+  }
+
+  .timeline__university,
+  .timeline__company {
+    font-size: 0.8125rem;
+  }
+
+  .timeline__desc {
+    font-size: 0.8125rem;
+  }
+
+  .timeline__tags {
+    gap: 0.25rem;
+  }
+
+  /* ── SKILLS: single column ───────────────────────────────────── */
+  .skills__grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .skill-category {
+    padding: 1.25rem;
+  }
+
+  /* ── PROJECTS: single column ─────────────────────────────────── */
+  .projects__grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .project-card__image {
+    height: 180px;
+  }
+
+  .project-card__body {
+    padding: 1.25rem;
+  }
+
+  .project-card__title {
+    font-size: 1.25rem;
+  }
+
+  /* Filter buttons wrap comfortably */
+  .projects__filters {
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .filter-btn {
+    font-size: 0.75rem;
+    padding: 0.4rem 1rem;
+  }
+
+  /* ── CERTIFICATIONS ──────────────────────────────────────────── */
+  .certs__grid {
+    max-width: 100%;
+  }
+
+  .cert-card__icon {
+    width: 52px;
+    height: 52px;
+    font-size: 1.375rem;
+    margin: 1.5rem 1.5rem 0;
+  }
+
+  .cert-card__body {
+    padding: 1rem 1.5rem 1.5rem;
+  }
+
+  .cert-card__title {
+    font-size: 1.25rem;
+  }
+
+  /* Topics list: single column */
+  .cert-card__topic-list {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  /* ── ACHIEVEMENTS ────────────────────────────────────────────── */
+  .stats-row {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+  }
+
+  .stat-card {
+    padding: 1.25rem 1rem;
+  }
+
+  .stat-card__number {
+    font-size: 2.25rem;
+  }
+
+  .achievements__grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .achievement-card {
+    padding: 1.5rem;
+  }
+
+  .achievement-card__title {
+    font-size: 1.125rem;
+  }
+
+  /* ── SERVICES: single column ─────────────────────────────────── */
+  .services__grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .service-card {
+    padding: 1.75rem 1.5rem;
+  }
+
+  /* ── CONTACT ─────────────────────────────────────────────────── */
+  .contact__grid {
+    gap: 2.5rem;
+  }
+
+  /* Form name+email row stacks on tablet portrait */
+  .contact-form__row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .contact-form {
+    padding: 1.5rem;
+  }
+
+  .contact-form__heading {
+    font-size: 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .contact__detail-item {
+    gap: 0.75rem;
+  }
+
+  /* ── FOOTER ──────────────────────────────────────────────────── */
+  .footer {
+    padding-top: 3.5rem;
+  }
+
+  .footer__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .footer__brand {
+    grid-column: 1 / -1;
+  }
+
+  .footer__bottom {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.5rem;
+  }
+
+  /* ── CARD base: reduce padding ───────────────────────────────── */
+  .card {
+    padding: 1.25rem;
+  }
+
+  /* ── BACK TO TOP ─────────────────────────────────────────────── */
+  .back-to-top {
+    bottom: 1.5rem;
+    right: 1rem;
+    width: 42px;
+    height: 42px;
+    font-size: 0.875rem;
+  }
+
+}
+
+
+/* ================================================================
+   05. MAX-WIDTH: 425px
+   Mobile large — primary mobile target
+   — single column everything
+   — tighter spacing
+   — bigger tap targets
+   — hero compact
+================================================================ */
+
+@media screen and (max-width: 425px) {
+
+  /* ── Global ──────────────────────────────────────────────────── */
+  :root {
+    --nav-height: 60px;
+  }
+
+  .section {
+    padding-block: 3.5rem;
+  }
+
+  .section__header {
+    margin-bottom: 2rem;
+  }
+
+  .section__title {
+    font-size: 1.75rem;
+  }
+
+  .container {
+    padding-inline: 1rem;
+  }
+
+  /* ── NAVBAR ──────────────────────────────────────────────────── */
+  .nav__logo {
+    font-size: 1.25rem;
+  }
+
+  .nav__theme-btn,
+  .nav__hamburger {
+    width: 36px;
+    height: 36px;
+  }
+
+  .nav__controls {
+    gap: 0.5rem;
+  }
+
+  /* ── MOBILE MENU ─────────────────────────────────────────────── */
+  .mobile-menu__link {
+    font-size: 1.5rem;
+  }
+
+  .mobile-menu__list {
+    gap: 1.5rem;
+  }
+
+  /* ── LOADER ──────────────────────────────────────────────────── */
+  .loader__logo {
+    font-size: 3rem;
+  }
+
+  /* ── HERO ────────────────────────────────────────────────────── */
+  .hero__title {
+    font-size: clamp(1.875rem, 9vw, 2.5rem);
+    letter-spacing: -0.02em;
+    margin-bottom: 0.875rem;
+  }
+
+  .hero__roles {
+    font-size: 1rem;
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+
+  .hero__intro {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero__badge .badge--glow {
+    font-size: 0.65rem;
+    padding: 0.3rem 0.75rem;
+  }
+
+  /* All 3 CTA buttons stack full width */
+  .hero__cta {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.625rem;
+    width: 100%;
+  }
+
+  .hero__cta .btn {
+    max-width: 100%;
+    padding: 0.8rem 1rem;
+  }
+
+  /* Social icons row — even spacing */
+  .hero__socials {
+    gap: 0.625rem;
+  }
+
+  .social-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 0.9rem;
+  }
+
+  /* Hide decorative shapes on small mobile */
+  .hero__shape {
+    display: none;
+  }
+
+  /* Orbs — very small and transparent */
+  .hero__orb--1 { width: 200px; height: 200px; opacity: 0.18; }
+  .hero__orb--2 { width: 180px; height: 180px; opacity: 0.15; }
+  .hero__orb--3 { display: none; }
+
+  .hero__content {
+    padding-top: 1.5rem;
+    padding-bottom: 5rem;
+  }
+
+  /* ── ABOUT ───────────────────────────────────────────────────── */
+  .about__image-wrap {
+    width: 180px;
+    height: 180px;
+  }
+
+  .about__image-placeholder {
+    font-size: 3rem;
+  }
+
+  .about__image-ring {
+    inset: -8px;
+  }
+
+  /* Stat badges repositioned for small screen */
+  .about__stat-badge {
+    position: static;          /* pull them out of absolute positioning */
+    display: none;             /* hide on very small screens to avoid overlap */
+  }
+
+  .about__heading {
+    font-size: 1.125rem;
+  }
+
+  .about__para {
+    font-size: 0.875rem;
+  }
+
+  /* Passion grid — 2 compact columns */
+  .about__passions {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+  }
+
+  /* Info list compact */
+  .about__info-item {
+    font-size: 0.8125rem;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+  }
+
+  /* CTA buttons full width */
+  .about__cta {
+    gap: 0.625rem;
+  }
+
+  .about__cta .btn {
+    flex: 1;
+    justify-content: center;
+    min-width: 0;
+  }
+
+  /* ── TIMELINE ────────────────────────────────────────────────── */
+  .timeline {
+    gap: 1.75rem;
+  }
+
+  .timeline::before {
+    left: 20px;
+  }
+
+  .timeline__dot {
+    width: 40px;
+    height: 40px;
+    font-size: 0.875rem;
+  }
+
+  .timeline__card {
+    padding: 1rem;
+  }
+
+  .timeline__logo,
+  .timeline__company-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .timeline__degree,
+  .timeline__role {
+    font-size: 0.9375rem;
+  }
+
+  .timeline__responsibilities li {
+    font-size: 0.8125rem;
+    gap: 0.5rem;
+  }
+
+  .timeline__desc {
+    font-size: 0.8125rem;
+  }
+
+  /* ── SKILLS ──────────────────────────────────────────────────── */
+  .skills__grid {
+    gap: 0.875rem;
+  }
+
+  .skill-category {
+    padding: 1rem;
+  }
+
+  .skill-category__header {
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+  }
+
+  .skill-category__icon {
+    width: 36px;
+    height: 36px;
+    font-size: 0.9rem;
+  }
+
+  .skill-category__title {
+    font-size: 1.0625rem;
+  }
+
+  .skill-list {
+    gap: 1rem;
+  }
+
+  .skill-item__info {
+    font-size: 0.8125rem;
+  }
+
+  .skill-bar {
+    height: 4px;
+  }
+
+  /* ── PROJECTS ────────────────────────────────────────────────── */
+  .projects__grid {
+    gap: 1rem;
+  }
+
+  .project-card__image {
+    height: 160px;
+  }
+
+  .project-card__placeholder {
+    font-size: 3rem;
+  }
+
+  .project-card__body {
+    padding: 1rem;
+  }
+
+  .project-card__title {
+    font-size: 1.125rem;
+  }
+
+  .project-card__subtitle {
+    font-size: 0.8125rem;
+  }
+
+  .project-card__desc {
+    font-size: 0.8125rem;
+  }
+
+  /* Action buttons stack */
+  .project-card__actions {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .project-card__actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Stack badges without wrapping overflow */
+  .project-card__stack {
+    gap: 0.25rem;
+  }
+
+  /* ── CERTIFICATIONS ──────────────────────────────────────────── */
+  .cert-card__icon {
+    margin: 1.25rem 1.25rem 0;
+    width: 48px;
+    height: 48px;
+    font-size: 1.25rem;
+  }
+
+  .cert-card__body {
+    padding: 0.875rem 1.25rem 1.25rem;
+  }
+
+  .cert-card__title {
+    font-size: 1.125rem;
+  }
+
+  .cert-card__desc {
+    font-size: 0.8125rem;
+  }
+
+  .cert-card__topic-list li {
+    font-size: 0.8125rem;
+  }
+
+  /* ── ACHIEVEMENTS ────────────────────────────────────────────── */
+  .stats-row {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.625rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .stat-card {
+    padding: 1rem 0.75rem;
+    border-radius: 1rem;
+  }
+
+  .stat-card__number {
+    font-size: 2rem;
+  }
+
+  .stat-card__label {
+    font-size: 0.65rem;
+  }
+
+  .achievement-card {
+    padding: 1.25rem;
+    gap: 0.75rem;
+  }
+
+  .achievement-card__icon {
+    width: 48px;
+    height: 48px;
+    font-size: 1.25rem;
+  }
+
+  .achievement-card__title {
+    font-size: 1rem;
+  }
+
+  .achievement-card__desc {
+    font-size: 0.8125rem;
+  }
+
+  /* ── SERVICES ────────────────────────────────────────────────── */
+  .services__grid {
+    gap: 0.875rem;
+  }
+
+  .service-card {
+    padding: 1.5rem 1.25rem;
+    gap: 0.75rem;
+  }
+
+  .service-card__icon {
+    width: 52px;
+    height: 52px;
+    font-size: 1.25rem;
+  }
+
+  .service-card__title {
+    font-size: 1rem;
+  }
+
+  .service-card__desc {
+    font-size: 0.8125rem;
+  }
+
+  .service-card__points li {
+    font-size: 0.75rem;
+  }
+
+  /* ── CONTACT ─────────────────────────────────────────────────── */
+  .contact__grid {
+    gap: 2rem;
+  }
+
+  .contact__info-heading {
+    font-size: 1.25rem;
+  }
+
+  .contact__info-para {
+    font-size: 0.875rem;
+  }
+
+  .contact__detail-icon {
+    width: 38px;
+    height: 38px;
+    font-size: 0.875rem;
+  }
+
+  .contact__detail-label {
+    font-size: 0.65rem;
+  }
+
+  .contact__detail-value {
+    font-size: 0.8125rem;
+  }
+
+  .contact-form {
+    padding: 1.25rem;
+  }
+
+  .contact-form__heading {
+    font-size: 1.125rem;
+    margin-bottom: 1rem;
+  }
+
+  .form-input {
+    padding: 0.75rem 0.875rem 0.75rem 2.5rem;
+    font-size: 0.875rem;
+  }
+
+  .form-label {
+    font-size: 0.8125rem;
+  }
+
+  /* ── FOOTER ──────────────────────────────────────────────────── */
+  .footer {
+    padding-top: 3rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .footer__grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .footer__brand {
+    grid-column: 1;
+  }
+
+  .footer__logo {
+    font-size: 1.375rem;
+  }
+
+  .footer__tagline {
+    font-size: 0.875rem;
+  }
+
+  .footer__nav-heading {
+    font-size: 0.8125rem;
+  }
+
+  .footer__nav-link {
+    font-size: 0.875rem;
+  }
+
+  .footer__copy,
+  .footer__credit {
+    font-size: 0.75rem;
+    text-align: center;
+  }
+
+  /* ── CARD BASE ───────────────────────────────────────────────── */
+  .card {
+    padding: 1rem;
+    border-radius: 1.125rem;
+  }
+
+  /* ── BUTTONS ─────────────────────────────────────────────────── */
+  .btn {
+    padding: 0.7rem 1.4rem;
+    font-size: 0.8125rem;
+  }
+
+  .btn--sm {
+    padding: 0.45rem 0.9rem;
+    font-size: 0.75rem;
+  }
+
+  /* ── BACK TO TOP ─────────────────────────────────────────────── */
+  .back-to-top {
+    bottom: 1.25rem;
+    right: 0.875rem;
+    width: 38px;
+    height: 38px;
+    font-size: 0.8125rem;
+  }
+
+}
+
+
+/* ================================================================
+   06. MAX-WIDTH: 375px
+   Mobile medium — iPhone SE / standard Android
+   — further compress spacing and type
+   — buttons go even more compact
+   — stats 2x2 maintained
+================================================================ */
+
+@media screen and (max-width: 375px) {
+
+  /* ── Global ──────────────────────────────────────────────────── */
+  :root {
+    --nav-height: 58px;
+  }
+
+  .section {
+    padding-block: 3rem;
+  }
+
+  .section__title {
+    font-size: 1.625rem;
+  }
+
+  .container {
+    padding-inline: 0.875rem;
+  }
+
+  /* ── NAVBAR ──────────────────────────────────────────────────── */
+  .nav__logo {
+    font-size: 1.1875rem;
+  }
+
+  .nav__theme-btn,
+  .nav__hamburger {
+    width: 34px;
+    height: 34px;
+  }
+
+  /* ── MOBILE MENU ─────────────────────────────────────────────── */
+  .mobile-menu__link {
+    font-size: 1.375rem;
+  }
+
+  .mobile-menu__list {
+    gap: 1.25rem;
+  }
+
+  /* ── HERO ────────────────────────────────────────────────────── */
+  .hero__title {
+    font-size: clamp(1.75rem, 9.5vw, 2.25rem);
+    margin-bottom: 0.75rem;
+  }
+
+  .hero__roles {
+    font-size: 0.9375rem;
+  }
+
+  .hero__intro {
+    font-size: 0.875rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .hero__badge {
+    margin-bottom: 1rem;
+  }
+
+  .hero__badge .badge--glow {
+    font-size: 0.6rem;
+    padding: 0.25rem 0.6rem;
+  }
+
+  /* Buttons even more compact */
+  .hero__cta .btn {
+    padding: 0.75rem 1rem;
+    font-size: 0.8125rem;
+  }
+
+  .social-icon {
+    width: 38px;
+    height: 38px;
+    font-size: 0.875rem;
+  }
+
+  /* ── ABOUT ───────────────────────────────────────────────────── */
+  .about__image-wrap {
+    width: 160px;
+    height: 160px;
+  }
+
+  .about__image-placeholder {
+    font-size: 2.75rem;
+  }
+
+  .about__heading {
+    font-size: 1.0625rem;
+  }
+
+  /* Passion grid single column on 375 */
+  .about__passions {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.375rem;
+  }
+
+  .about__passion-item {
+    font-size: 0.6875rem;
+    padding: 0.35rem 0.5rem;
+  }
+
+  .about__passion-item i {
+    font-size: 0.75rem;
+  }
+
+  /* ── TIMELINE ────────────────────────────────────────────────── */
+  .timeline__dot {
+    width: 36px;
+    height: 36px;
+    font-size: 0.8125rem;
+  }
+
+  .timeline::before {
+    left: 18px;
+  }
+
+  .timeline__card {
+    padding: 0.875rem;
+  }
+
+  .timeline__degree,
+  .timeline__role {
+    font-size: 0.9rem;
+  }
+
+  .timeline__desc {
+    font-size: 0.8rem;
+  }
+
+  /* ── SKILLS ──────────────────────────────────────────────────── */
+  .skill-category__title {
+    font-size: 1rem;
+  }
+
+  .skill-item__info {
+    font-size: 0.8rem;
+  }
+
+  /* ── PROJECTS ────────────────────────────────────────────────── */
+  .project-card__image {
+    height: 150px;
+  }
+
+  .project-card__title {
+    font-size: 1rem;
+  }
+
+  .project-card__desc {
+    font-size: 0.8rem;
+  }
+
+  /* ── STATS ───────────────────────────────────────────────────── */
+  .stat-card__number {
+    font-size: 1.875rem;
+  }
+
+  .stats-row {
+    gap: 0.5rem;
+  }
+
+  /* ── ACHIEVEMENTS ────────────────────────────────────────────── */
+  .achievement-card__title {
+    font-size: 0.9375rem;
+  }
+
+  .achievement-card__desc {
+    font-size: 0.8rem;
+  }
+
+  /* ── SERVICES ────────────────────────────────────────────────── */
+  .service-card__title {
+    font-size: 0.9375rem;
+  }
+
+  /* ── CONTACT FORM ────────────────────────────────────────────── */
+  .contact-form {
+    padding: 1rem;
+  }
+
+  .form-input {
+    font-size: 0.875rem;
+    padding: 0.7rem 0.75rem 0.7rem 2.25rem;
+  }
+
+  /* ── FOOTER ──────────────────────────────────────────────────── */
+  .footer__grid {
+    gap: 1.5rem;
+  }
+
+  .footer__nav-list {
+    gap: 0.625rem;
+  }
+
+  /* ── BUTTONS ─────────────────────────────────────────────────── */
+  .btn {
+    padding: 0.65rem 1.2rem;
+    font-size: 0.8125rem;
+    gap: 0.375rem;
+  }
+
+}
+
+
+/* ================================================================
+   07. MAX-WIDTH: 320px
+   Mobile small — very compact devices
+   — minimal possible layout while staying usable
+   — avoid overflow at all costs
+================================================================ */
+
+@media screen and (max-width: 320px) {
+
+  /* ── Global ──────────────────────────────────────────────────── */
+  :root {
+    --nav-height: 56px;
+  }
+
+  .section {
+    padding-block: 2.5rem;
+  }
+
+  .section__title {
+    font-size: 1.5rem;
+  }
+
+  .section__subtitle {
+    font-size: 0.875rem;
+  }
+
+  .container {
+    padding-inline: 0.75rem;
+  }
+
+  /* ── NAVBAR ──────────────────────────────────────────────────── */
+  .nav__logo {
+    font-size: 1.125rem;
+  }
+
+  .nav__theme-btn,
+  .nav__hamburger {
+    width: 32px;
+    height: 32px;
+    font-size: 0.8125rem;
+  }
+
+  /* ── MOBILE MENU ─────────────────────────────────────────────── */
+  .mobile-menu__link {
+    font-size: 1.25rem;
+  }
+
+  .mobile-menu__list {
+    gap: 1rem;
+  }
+
+  /* ── HERO ────────────────────────────────────────────────────── */
+  .hero__title {
+    font-size: 1.625rem;
+    margin-bottom: 0.625rem;
+  }
+
+  .hero__roles {
+    font-size: 0.875rem;
+  }
+
+  .hero__intro {
+    font-size: 0.8125rem;
+    margin-bottom: 1.125rem;
+  }
+
+  /* All orbs hidden on 320px — background too cluttered */
+  .hero__orb {
+    display: none;
+  }
+
+  .hero__grid {
+    display: none;
+  }
+
+  .hero__content {
+    padding-top: 1rem;
+    padding-bottom: 4rem;
+  }
+
+  /* Buttons full width and compact */
+  .hero__cta .btn {
+    padding: 0.7rem 0.875rem;
+    font-size: 0.8125rem;
+  }
+
+  .social-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 0.8125rem;
+  }
+
+  .hero__socials {
+    gap: 0.5rem;
+  }
+
+  /* ── ABOUT ───────────────────────────────────────────────────── */
+  .about__image-wrap {
+    width: 140px;
+    height: 140px;
+  }
+
+  .about__image-placeholder {
+    font-size: 2.5rem;
+  }
+
+  .about__heading {
+    font-size: 1rem;
+  }
+
+  .about__para {
+    font-size: 0.8125rem;
+  }
+
+  /* Passion items — single column on 320px */
+  .about__passions {
+    grid-template-columns: 1fr;
+    gap: 0.375rem;
+  }
+
+  /* ── TIMELINE ────────────────────────────────────────────────── */
+  .timeline__dot {
+    width: 32px;
+    height: 32px;
+    font-size: 0.75rem;
+  }
+
+  .timeline::before {
+    left: 16px;
+  }
+
+  .timeline {
+    gap: 1.5rem;
+  }
+
+  .timeline__card {
+    padding: 0.75rem;
+    border-radius: 0.875rem;
+  }
+
+  .timeline__logo,
+  .timeline__company-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 0.875rem;
+  }
+
+  .timeline__degree,
+  .timeline__role {
+    font-size: 0.875rem;
+  }
+
+  .timeline__desc {
+    font-size: 0.75rem;
+    line-height: 1.65;
+  }
+
+  .timeline__tags {
+    gap: 0.2rem;
+  }
+
+  /* ── SKILLS ──────────────────────────────────────────────────── */
+  .skill-category {
+    padding: 0.875rem;
+  }
+
+  .skill-category__title {
+    font-size: 0.9375rem;
+  }
+
+  .skill-item__info {
+    font-size: 0.75rem;
+  }
+
+  /* ── PROJECTS ────────────────────────────────────────────────── */
+  .project-card__image {
+    height: 130px;
+  }
+
+  .project-card__placeholder {
+    font-size: 2.5rem;
+  }
+
+  .project-card__body {
+    padding: 0.875rem;
+  }
+
+  .project-card__title {
+    font-size: 0.9375rem;
+  }
+
+  .project-card__desc {
+    font-size: 0.75rem;
+  }
+
+  .project-card__highlight {
+    font-size: 0.65rem;
+  }
+
+  /* ── STATS ───────────────────────────────────────────────────── */
+  .stat-card__number {
+    font-size: 1.75rem;
+  }
+
+  .stat-card__label {
+    font-size: 0.6rem;
+  }
+
+  .stat-card {
+    padding: 0.875rem 0.5rem;
+  }
+
+  /* ── ACHIEVEMENTS ────────────────────────────────────────────── */
+  .achievement-card {
+    padding: 1rem;
+    gap: 0.625rem;
+  }
+
+  .achievement-card__icon {
+    width: 42px;
+    height: 42px;
+    font-size: 1.125rem;
+  }
+
+  .achievement-card__title {
+    font-size: 0.875rem;
+  }
+
+  /* ── SERVICES ────────────────────────────────────────────────── */
+  .service-card {
+    padding: 1.25rem 1rem;
+  }
+
+  .service-card__icon {
+    width: 46px;
+    height: 46px;
+    font-size: 1.125rem;
+  }
+
+  .service-card__title {
+    font-size: 0.9375rem;
+  }
+
+  /* ── CONTACT ─────────────────────────────────────────────────── */
+  .contact-form {
+    padding: 0.875rem;
+  }
+
+  .contact-form__heading {
+    font-size: 1rem;
+  }
+
+  .form-input {
+    padding: 0.65rem 0.75rem 0.65rem 2.25rem;
+    font-size: 0.8125rem;
+  }
+
+  .form-label {
+    font-size: 0.75rem;
+  }
+
+  .contact__detail-icon {
+    width: 34px;
+    height: 34px;
+    font-size: 0.8125rem;
+  }
+
+  .contact__detail-value {
+    font-size: 0.75rem;
+  }
+
+  /* ── CERTS ───────────────────────────────────────────────────── */
+  .cert-card__icon {
+    width: 44px;
+    height: 44px;
+    font-size: 1.125rem;
+    margin: 1rem 1rem 0;
+  }
+
+  .cert-card__body {
+    padding: 0.75rem 1rem 1rem;
+  }
+
+  .cert-card__title {
+    font-size: 1rem;
+  }
+
+  /* ── FOOTER ──────────────────────────────────────────────────── */
+  .footer {
+    padding-top: 2.5rem;
+    padding-bottom: 1.25rem;
+  }
+
+  .footer__logo {
+    font-size: 1.25rem;
+  }
+
+  .footer__tagline {
+    font-size: 0.8125rem;
+  }
+
+  .footer__nav-link,
+  .footer__contact-list li {
+    font-size: 0.8125rem;
+  }
+
+  .footer__copy,
+  .footer__credit {
+    font-size: 0.6875rem;
+  }
+
+  /* ── CARD BASE ───────────────────────────────────────────────── */
+  .card {
+    padding: 0.875rem;
+    border-radius: 1rem;
+  }
+
+  /* ── BUTTONS ─────────────────────────────────────────────────── */
+  .btn {
+    padding: 0.625rem 1rem;
+    font-size: 0.8rem;
+    gap: 0.3rem;
+  }
+
+  .btn--sm {
+    padding: 0.4rem 0.75rem;
+    font-size: 0.7rem;
+  }
+
+  /* ── BACK TO TOP ─────────────────────────────────────────────── */
+  .back-to-top {
+    width: 36px;
+    height: 36px;
+    font-size: 0.75rem;
+    right: 0.75rem;
+    bottom: 1rem;
+  }
+
+  /* ── BADGES ──────────────────────────────────────────────────── */
+  .badge--outline {
+    font-size: 0.625rem;
+    padding: 0.2rem 0.5rem;
+  }
+
+  /* ── SECTION BADGE ───────────────────────────────────────────── */
+  .section__badge {
+    font-size: 0.65rem;
+    padding: 0.15rem 0.625rem;
+  }
+
+}
+
+
+/* ================================================================
+   08. ACCESSIBILITY — prefers-reduced-motion
+   Disables all animations for users who prefer reduced motion.
+   This overrides every @keyframes animation globally.
+================================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+  /* Disable all CSS transitions */
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Skill bars fill instantly */
+  .skill-bar__fill {
+    transition: none !important;
+  }
+
+  /* Loader bar fills instantly */
+  .loader__fill {
+    animation: none !important;
+    width: 100% !important;
+  }
+
+  /* Remove floating animations */
+  .hero__orb,
+  .hero__shape,
+  .about__image-ring,
+  .about__stat-badge,
+  .hero__scroll-indicator,
+  .scroll-indicator__wheel,
+  .status-dot--active,
+  .footer__heart {
+    animation: none !important;
+  }
+
+  /* Disable card hover lifts */
+  .card:hover,
+  .btn:hover,
+  .btn--primary:hover,
+  .btn--outline:hover,
+  .social-icon:hover {
+    transform: none !important;
+  }
+
+  /* Keep custom cursor but stop animating */
+  .cursor {
+    transition: none !important;
+  }
+
+  /* AOS — prevent elements from staying invisible if JS hasn't run */
+  [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+}
+
+/* ── END OF responsive.css ──────────────────────────────────────── */
